@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KPOP 30 — Andy 的 K-pop 系統學習課表（2026-04-30 起）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+  /* === K-pop 3 派系主題 ===
+     newjeans: NewJeans Soft（默認，EUNA 主對標）— 暖米白 + 軟粉藍
+     y2k: Y2K Candy（DALLA 期 ITZY / TWICE 早期）— 高飽和粉藍綠
+     cyber: Cyber Neo（aespa / BLACKPINK / PLAVE）— 暗紫 + 金屬青粉
+  */
+  :root {
+    /* === Default: NewJeans Soft === */
+    --bg: #f7ecdc;
+    --bg-2: #fbe8d6;
+    --bg-card: #ffffff;
+    --bg-card-hover: #fff8ee;
+    --line: #ead7bd;
+    --line-strong: #d4a978;
+    --text: #2a221a;
+    --muted: #8a7256;
+    --muted-2: #b59b7a;
+    --accent: #ff7fa3;
+    --accent-glow: #ffb3c6;
+    --accent-soft: #98c5ec;
+    --highlight: #f9c74f;
+    --euna-silver: #b59b7a;
+    --week1: #ff7fa3;
+    --week2: #98c5ec;
+    --week3: #f9c74f;
+    --week4: #a3d9b1;
+    --done: #4ade80;
+    --director-bg: rgba(152, 197, 236, 0.08);
+    --director-line: rgba(152, 197, 236, 0.45);
+    --director-label: #5a8fbf;
+  }
+  /* Theme: Y2K Candy — 早期 ITZY DALLA / TWICE Y2K */
+  body.theme-y2k {
+    --bg: #ffe9f3;
+    --bg-2: #e0f5ff;
+    --bg-card: #ffffff;
+    --bg-card-hover: #fff5fa;
+    --line: #ffb8d4;
+    --line-strong: #ff5fa8;
+    --text: #1a0828;
+    --muted: #7a3a5c;
+    --muted-2: #b87a9a;
+    --accent: #ff3d8a;
+    --accent-glow: #ff7eb6;
+    --accent-soft: #4ec5ff;
+    --highlight: #ffe156;
+    --euna-silver: #b87a9a;
+    --week1: #ff3d8a;
+    --week2: #4ec5ff;
+    --week3: #ffe156;
+    --week4: #00d68f;
+    --director-bg: rgba(78, 197, 255, 0.1);
+    --director-line: rgba(78, 197, 255, 0.5);
+    --director-label: #008abf;
+  }
+  /* Theme: Cyber Neo — aespa KWANGYA / BLACKPINK / PLAVE virtual */
+  body.theme-cyber {
+    --bg: #060010;
+    --bg-2: #0c001c;
+    --bg-card: #100022;
+    --bg-card-hover: #16002e;
+    --line: #2a0942;
+    --line-strong: #4d1175;
+    --text: #f0e9ff;
+    --muted: #9a7fc7;
+    --muted-2: #6a5599;
+    --accent: #d62cff;
+    --accent-glow: #f04dff;
+    --accent-soft: #67e8f9;
+    --highlight: #ffe156;
+    --euna-silver: #ec4899;
+    --week1: #d62cff;
+    --week2: #67e8f9;
+    --week3: #ec4899;
+    --week4: #f0abfc;
+    --director-bg: rgba(103, 232, 249, 0.08);
+    --director-line: rgba(103, 232, 249, 0.4);
+    --director-label: #67e8f9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans TC', -apple-system, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background 0.4s ease;
+  }
+  /* NewJeans soft 漸層底（default） */
+  body {
+    background: linear-gradient(135deg, var(--bg) 0%, var(--bg-2) 100%);
+  }
+  body.theme-y2k {
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 30%, rgba(255, 184, 212, 0.6), transparent 70%),
+      radial-gradient(ellipse 50% 35% at 85% 70%, rgba(78, 197, 255, 0.5), transparent 70%),
+      linear-gradient(135deg, var(--bg) 0%, var(--bg-2) 100%);
+  }
+  body.theme-cyber {
+    background: linear-gradient(135deg, var(--bg) 0%, var(--bg-2) 100%);
+  }
+
+  /* === HERO === */
+  .hero {
+    min-height: 92vh;
+    padding: 60px 5vw 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 80% 30%, rgba(255, 127, 163, 0.18), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 20% 70%, rgba(152, 197, 236, 0.14), transparent 60%);
+    pointer-events: none;
+  }
+  body.theme-y2k .hero::before {
+    background:
+      radial-gradient(ellipse 80% 50% at 80% 30%, rgba(255, 61, 138, 0.22), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 20% 70%, rgba(78, 197, 255, 0.2), transparent 55%);
+  }
+  body.theme-cyber .hero::before {
+    background:
+      radial-gradient(ellipse 80% 50% at 80% 30%, rgba(214, 44, 255, 0.22), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 20% 70%, rgba(103, 232, 249, 0.14), transparent 60%);
+  }
+  .hero-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    margin-bottom: 32px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    z-index: 1;
+  }
+  .hero-meta span:first-child { color: var(--accent); }
+  .hero h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(72px, 14vw, 220px);
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    z-index: 1;
+  }
+  .hero h1 .accent {
+    color: var(--accent);
+    display: inline-block;
+    text-shadow: 0 0 60px var(--accent-glow);
+  }
+  .hero h1 .silver {
+    color: var(--euna-silver);
+  }
+  .hero-sub {
+    font-size: clamp(18px, 2vw, 28px);
+    font-weight: 500;
+    max-width: 880px;
+    margin-bottom: 16px;
+    z-index: 1;
+  }
+  .hero-sub-2 {
+    font-size: clamp(14px, 1.4vw, 18px);
+    color: var(--muted);
+    max-width: 720px;
+    margin-bottom: 48px;
+    z-index: 1;
+    line-height: 1.7;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    z-index: 1;
+    margin-bottom: 56px;
+  }
+  .stat {
+    border-left: 2px solid var(--accent);
+    padding-left: 16px;
+  }
+  .stat-num {
+    font-family: 'Anton', sans-serif;
+    font-size: 56px;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* === THEME SWITCHER === */
+  .theme-switcher {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 100;
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+  }
+  .theme-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+    background: linear-gradient(135deg, #ff7fa3, #98c5ec);
+  }
+  .theme-btn[data-theme="y2k"] {
+    background: linear-gradient(135deg, #ff3d8a 0%, #ffe156 50%, #4ec5ff 100%);
+  }
+  .theme-btn[data-theme="cyber"] {
+    background: linear-gradient(135deg, #d62cff, #67e8f9);
+  }
+  .theme-btn:hover { transform: scale(1.1); }
+  .theme-btn.active { border-color: var(--text); transform: scale(1.15); }
+  .theme-switcher {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(14px);
+  }
+  body.theme-cyber .theme-switcher {
+    background: rgba(10, 0, 22, 0.75);
+  }
+
+  /* === STRATEGY BANNER === */
+  .strategy-banner {
+    margin: 0 5vw 80px;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    background: var(--bg-card);
+    border-radius: 4px;
+  }
+  .strategy-banner h3 {
+    font-family: 'Anton', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .strategy-banner p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+  .strategy-banner strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  /* === WEEK SECTION === */
+  .week {
+    padding: 60px 5vw;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .week-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 32px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .week-num {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(80px, 10vw, 140px);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+  .week-1 .week-num { color: var(--week1); }
+  .week-2 .week-num { color: var(--week2); }
+  .week-3 .week-num { color: var(--week3); }
+  .week-4 .week-num { color: var(--week4); }
+  .week-1 .day-card { border-top: 3px solid var(--week1); }
+  .week-2 .day-card { border-top: 3px solid var(--week2); }
+  .week-3 .day-card { border-top: 3px solid var(--week3); }
+  .week-4 .day-card { border-top: 3px solid var(--week4); }
+  .week-info { padding-bottom: 16px; }
+  .week-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.18em;
+    margin-bottom: 4px;
+  }
+  .week-title {
+    font-size: clamp(24px, 3vw, 40px);
+    font-weight: 900;
+    line-height: 1.2;
+    max-width: 720px;
+  }
+  .week-goal {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 720px;
+    line-height: 1.7;
+  }
+
+  /* === DAY GRID === */
+  .day-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 16px;
+  }
+
+  .day-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 24px;
+    border-radius: 4px;
+    transition: background 0.2s, transform 0.2s, border-color 0.2s;
+    position: relative;
+    cursor: default;
+  }
+  .day-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--line-strong);
+  }
+  .day-card.done {
+    opacity: 0.55;
+  }
+  .day-card.done .day-num { color: var(--done); }
+  .day-card.done::after {
+    content: '✓ DONE';
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--done);
+    letter-spacing: 0.12em;
+  }
+
+  .day-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 12px;
+  }
+  .day-num {
+    font-family: 'Anton', sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .day-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .day-topic {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+
+  .day-section {
+    margin-bottom: 14px;
+  }
+  .day-section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--accent-soft);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .day-section-label::before {
+    content: '';
+    width: 12px;
+    height: 1px;
+    background: var(--accent-soft);
+  }
+  .day-section p {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .day-section p.muted {
+    color: var(--muted);
+  }
+  .day-section ul {
+    list-style: none;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .day-section ul li {
+    color: var(--text);
+    padding-left: 14px;
+    position: relative;
+  }
+  .day-section ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 10px;
+    top: 4px;
+  }
+  .day-section ul li a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--muted-2);
+    transition: color 0.15s;
+  }
+  .day-section ul li a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .day-euna {
+    background: linear-gradient(180deg, rgba(255, 107, 53, 0.06), rgba(255, 107, 53, 0));
+    border-left: 2px solid var(--accent);
+    padding: 12px 14px;
+    margin-top: 16px;
+    border-radius: 0 4px 4px 0;
+  }
+  .day-euna-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .day-euna p {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  .day-check {
+    margin-top: 14px;
+    padding: 10px 12px;
+    background: rgba(255, 215, 106, 0.04);
+    border: 1px dashed rgba(255, 215, 106, 0.25);
+    border-radius: 3px;
+    font-size: 12px;
+    color: var(--highlight);
+    line-height: 1.5;
+  }
+  .day-check::before {
+    content: '? ';
+    color: var(--highlight);
+    font-weight: 700;
+  }
+
+  .day-director {
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: var(--director-bg);
+    border-left: 2px solid var(--director-line);
+    border-radius: 0 4px 4px 0;
+  }
+  .day-director-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--director-label);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .day-director-label::before {
+    content: '🎬';
+    font-size: 12px;
+  }
+  .day-director dl {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  .day-director dt {
+    display: inline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--director-label);
+    text-transform: uppercase;
+    margin-right: 6px;
+  }
+  .day-director dd {
+    display: inline;
+    margin: 0;
+    color: var(--text);
+  }
+  .day-director dd::after {
+    content: '';
+    display: block;
+    margin-bottom: 6px;
+  }
+  .day-director .euna-takeaway {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--director-line);
+    font-size: 12.5px;
+    color: var(--text);
+    font-weight: 700;
+  }
+  .day-director .euna-takeaway::before {
+    content: '→ EUNA：';
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .day-toggle {
+    margin-top: 14px;
+    width: 100%;
+    padding: 8px;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: all 0.15s;
+    border-radius: 3px;
+  }
+  .day-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .day-card.done .day-toggle {
+    border-color: var(--done);
+    color: var(--done);
+  }
+
+  /* === FOOTER === */
+  .footer {
+    padding: 80px 5vw;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .footer h4 {
+    font-family: 'Anton', sans-serif;
+    font-size: 32px;
+    color: var(--text);
+    margin-bottom: 16px;
+    letter-spacing: 0.02em;
+  }
+  .footer p {
+    max-width: 600px;
+    margin: 0 auto 12px;
+    line-height: 1.7;
+  }
+  .progress-bar {
+    width: 100%;
+    max-width: 600px;
+    height: 6px;
+    margin: 32px auto;
+    background: var(--bg-card);
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--highlight));
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 768px) {
+    .day-grid { grid-template-columns: 1fr; }
+    .hero { padding: 40px 5vw 60px; min-height: auto; }
+    .hero-stats { gap: 24px; }
+    .stat-num { font-size: 40px; }
+    .week { padding: 40px 5vw; }
+    .theme-switcher { top: auto; bottom: 16px; right: 16px; }
+  }
+</style>
+</head>
+<body class="theme-newjeans">
+
+<div class="theme-switcher" role="group" aria-label="切換 K-pop 視覺風格">
+  <button class="theme-btn active" data-theme="newjeans" aria-label="NewJeans Soft 主題" title="NewJeans Soft — 軟粉藍米白 / EUNA 主對標" aria-pressed="true"></button>
+  <button class="theme-btn" data-theme="y2k" aria-label="Y2K Candy 主題" title="Y2K Candy — 高飽和粉藍黃 / DALLA DALLA 期 ITZY + TWICE 早期" aria-pressed="false"></button>
+  <button class="theme-btn" data-theme="cyber" aria-label="Cyber Neo 主題" title="Cyber Neo — 暗紫金屬 / aespa KWANGYA + BLACKPINK + PLAVE" aria-pressed="false"></button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-meta">
+    <span>● LIVE / 2026-04-30 → 2026-05-29</span>
+    <span>30 days × 30 min</span>
+    <span>For Andy</span>
+    <span>Curated by Parrot M</span>
+  </div>
+  <h1><span class="silver">KPOP</span><br /><span class="accent">30</span></h1>
+  <p class="hero-sub">從 <strong style="color:var(--accent-soft)">YUNA 申有娜</strong> 起手，30 天系統打底 K-pop 文化、團體、經紀公司、商業策略。</p>
+  <p class="hero-sub-2">每天 30 分鐘 = 影片 15 + 文字 10 + MV 5。每張卡有「為什麼今天學」「EUNA 連結」「self-check 1 題」。<br />核心目標：學完能一句話講清楚 EUNA 在 K-pop 體系裡的位置。</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num" id="stat-done">0</div><div class="stat-label">DAYS DONE</div></div>
+    <div class="stat"><div class="stat-num">30</div><div class="stat-label">TOTAL DAYS</div></div>
+    <div class="stat"><div class="stat-num">4</div><div class="stat-label">PHASES</div></div>
+    <div class="stat"><div class="stat-num">15h</div><div class="stat-label">TOTAL TIME</div></div>
+  </div>
+</section>
+
+<!-- STRATEGY BANNER -->
+<div class="strategy-banner">
+  <h3>WHY START FROM YUNA</h3>
+  <p>
+    <strong>YUNA 申有娜</strong>（ITZY maknae，JYP）是 EUNA Day Two v5.2 列名的「<strong style="color:var(--accent)">暖邊界對標</strong>」——「不能比這更甜，但缺 solo 互動張力」是她在 Yuna Ice Cream 的角色。
+    從她起手有四個理由：(1) JYP 自然系最接近 EUNA 美學；(2) YUNA「次強位 maknae」街頭被發掘故事完整呈現練習生制度的人性面；(3) ITZY 6 年概念演化（DALLA DALLA → UNTOUCHABLE）= EUNA Day One → Day Two 的演化縮影；(4) 從一個具體偶像進入體系比泛讀容易記住。
+    然後第三週系統進到 EUNA 主對標 <strong style="color:var(--week3)">NewJeans + Min Hee-jin Effect</strong>——這是整套課表最重要的 7 天。
+  </p>
+</div>
+
+<!-- WEEK 1 -->
+<section class="week week-1" id="week-1">
+  <div class="week-header">
+    <div class="week-num">W1</div>
+    <div class="week-info">
+      <div class="week-tag">PHASE 01 / 4-30 → 5-06</div>
+      <div class="week-title">YUNA 起手 — 一個偶像如何被建構</div>
+      <p class="week-goal">從具體個案進入體系。學完能講出 ITZY 5 人位置、JYP 美學、YUNA 個人能量的形成路徑。</p>
+    </div>
+  </div>
+  <div class="day-grid" id="grid-w1"></div>
+</section>
+
+<!-- WEEK 2 -->
+<section class="week week-2" id="week-2">
+  <div class="week-header">
+    <div class="week-num">W2</div>
+    <div class="week-info">
+      <div class="week-tag">PHASE 02 / 5-07 → 5-13</div>
+      <div class="week-title">K-pop 產業骨架</div>
+      <p class="week-goal">5 代分期、練習生制度、生存節目。學完能畫出 K-pop 30 年產業時間軸與工業流程。</p>
+    </div>
+  </div>
+  <div class="day-grid" id="grid-w2"></div>
+</section>
+
+<!-- WEEK 3 -->
+<section class="week week-3" id="week-3">
+  <div class="week-header">
+    <div class="week-num">W3</div>
+    <div class="week-info">
+      <div class="week-tag">PHASE 03 / 5-14 → 5-20</div>
+      <div class="week-title">4 大社 + EUNA 對標群（最重要）</div>
+      <p class="week-goal">HYBE / SM / JYP / YG 風格差。NewJeans / LE SSERAFIM / XG / NMIXX / Yuna 美學深度。學完能講清楚 EUNA 對標的具體 sonic + 視覺語法。</p>
+    </div>
+  </div>
+  <div class="day-grid" id="grid-w3"></div>
+</section>
+
+<!-- WEEK 4 -->
+<section class="week week-4" id="week-4">
+  <div class="week-header">
+    <div class="week-num">W4</div>
+    <div class="week-info">
+      <div class="week-tag">PHASE 04 / 5-21 → 5-29</div>
+      <div class="week-title">商業 / 全球化 / 失敗案例 / EUNA 整合</div>
+      <p class="week-goal">Comeback 經濟、photocard 包裝、全球化模式、危機案例、AI 偶像。最後 2 天回到 EUNA 自我審查。</p>
+    </div>
+  </div>
+  <div class="day-grid" id="grid-w4"></div>
+</section>
+
+<!-- FOOTER -->
+<section class="footer">
+  <h4>END OF DAY 30</h4>
+  <p>學完後產出 1 頁「EUNA 在 K-pop 體系裡的定位」報告，送 Codex xhigh 對抗審。</p>
+  <p>需要第二個月？課表可續：第 2 月 = 男團深度 / 視覺製作 / 編舞工業 / 韓樂出版法律。</p>
+  <div class="progress-bar" role="progressbar" aria-label="30 天課表完成進度" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  <p style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;margin-top:24px">
+    PARROT M × ANDY × EUNA / 2026
+  </p>
+</section>
+
+<script>
+  // 30 天課表資料（v2 — Codex xhigh 對抗審後修正：W1 壓縮、每天 30min 嚴守、補工業骨架）
+  const days = [
+    // ===== W1 — YUNA 起手 + K-pop 產業骨架 =====
+    {
+      d: 1, date: '4/30 (四)', topic: 'YUNA 申有娜 — 街頭發掘到 maknae',
+      mv: ['[ITZY — DALLA DALLA (3:30)](https://www.youtube.com/watch?v=pNfTK39k55U)'],
+      vid: ['[Dex 냉터뷰 EP.24 ITZY YUNA — 캐스팅 썰段（街頭發掘故事，從 12:00 起）](https://www.youtube.com/watch?v=OAEHa3tyV0A&t=720s)（5–10 min；2015 當下街頭 scout 沒有 fancam，YUNA 多年後親口重述 BTOB 演唱會被 JYP 名片砸到的版本）'],
+      read: ['[Soompi — YUNA scout 故事](https://www.soompi.com/article/1347723wpp/itzys-yuna-reveals-how-btob-accidentally-helped-her-debut)', '[After-Party Star Ep.3 ITZY YUNA — JYP ranking + 差點放棄段（14:39–15:26）](https://www.youtube.com/watch?v=KS2Mci0BcX0&t=879s)'],
+      euna: 'YUNA = v5.2 列名「暖邊界對標」。學「親切但不天真」的距離感——EUNA 不能比這更甜，但要多一層互動張力。',
+      check: 'YUNA 為什麼差點沒進 ITZY？這對她現在的個人能量影響？',
+      director: {
+        lens: 'DALLA DALLA 80% 是「對機鏡頭」（演員直接看攝影機，像在跟你說話）。K-pop 出道曲必做 — 新團要建立角色記憶，最快是讓觀眾跟成員眼神對視。第二招「symmetrical group shot」（對稱群體鏡頭）：5 人平均站位、無人居中 = 視覺直接告訴你「我們是一個團、沒 leader」。跟 BLACKPINK 老把 Jennie 放中間（YG 偏寵 visual）形成強對比。導演公司 Naive Production（JYP 御用，幾乎所有 ITZY 早期 MV 都是他們）的標誌動作：高速 zoom in/out（畫面快速放大縮小） + 跟拍轉手持（穩定器拍著拍著切手持，從穩變晃，突然增強現場感）。這兩招組合 = Y2K「興奮感」的鏡頭詞彙。',
+        edit: '剪接密度約 30+ cuts/min（每 2 秒切一次），比一般戲劇影集（5-8 cuts/min）快 4 倍 — K-pop dance MV 標準密度。最關鍵技巧叫「punch cut」（重切）：兩個畫面中間無任何過渡（沒淡入淡出 / 沒模糊轉場），A 直接變 B 像被打一拳。時機在副歌前 1 拍：先「freeze frame」（畫面突然定格 0.5 秒）→ 配重拍做 punch cut 進副歌 = 製造「期待→釋放」情緒落差。全片無慢轉場（fade / dissolve / wipe 都沒有），從頭到尾保持高能量。',
+        aesthetic: '視覺風格是 2019 年當代的「Y2K 復古未來」：rainbow color block（彩虹色塊牆，高飽和純色拼）+ Y2K glitter（千禧年閃片亮粉）+ graffiti（街頭塗鴉）。為什麼湊一起？JYP 想跟 BLACKPINK（紅黑高冷）切割，走「年輕活潑不裝酷」路線，視覺就上最跳的色彩。但 2026 看會老 — 2022 年 NewJeans 帶起「低飽和、暖光、placeless」風潮，整個 K-pop 反向走，高飽和被視為過時。同樣手法 2026 做出來會被罵「太 2019」。',
+        concept: '歌詞「dalla dalla（不一樣）」用兩個視覺動作落地：(1) 直視鏡頭 = 眼神挑釁，跟「我不一樣」歌詞同步；(2) 5 人並肩無 leader = 「我們不需要招牌，5 個都不一樣」。一個概念兩個視覺執行公式 = K-pop MV 教科書級「視聽對應」。也是這支 24 小時 17.1M views（K-pop 出道曲歷史紀錄）的真正原因 — 概念跟視覺對得太準。',
+        euna: '直視鏡頭抄，但「降一階」：DALLA 是 challenge stare（挑釁式「來啊」），對 EUNA Day Two「play-led presence」太冷。改 invite stare（邀請式「來看看？」） — 同樣眼神對機但表情從緊到鬆、從直到帶微笑邊角。symmetrical group shot 不能抄（你是 solo），但可用「鏡子 / 倒影」做 1 人變多人的對應感。色塊飽和度全砍 — 底線。2026 沒人做高飽和 Y2K，做了就老。'
+      }
+    },
+    {
+      d: 2, date: '5/1 (五)', topic: 'ITZY 5 人定位 + 6 年概念演化',
+      mv: ['[ITZY — UNTOUCHABLE (3:13)](https://www.youtube.com/watch?v=5e3rKInegeU)'],
+      vid: ['[YT 搜尋「ITZY MV evolution DALLA → WANNABE → UNTOUCHABLE」中字](https://www.youtube.com/results?search_query=ITZY+MV+evolution+DALLA+WANNABE+UNTOUCHABLE)（10 min）'],
+      read: ['[Korea Times — Can ITZY find focus with TUNNEL VISION](https://www.koreatimes.co.kr/entertainment/k-pop/20251112/can-itzy-find-focus-with-tunnel-vision)（討論 ITZY 6 年 evolution，替代原 EnVi Media 那篇）'],
+      euna: '5 人團 archetype（leader / face / vocal / dancer / maknae）+ 6 年 4 個轉折 = EUNA Day One → Day Two 演化縮影。',
+      check: 'ITZY 5 人位置各自一句話？6 年 4 個轉折在哪？',
+      director: {
+        lens: 'UNTOUCHABLE 跟 5 年前 DALLA 是兩個世界。最大轉折：「對機 + 開放空間」變「閉鎖空間 + 高張力構圖」。MV 開場 ITZY 5 人被「防暴盾牆」（穿盔甲拿盾牌的 extras）包圍 + 「prison lighting」（監獄燈光：頭頂直射光 + 強烈陰影） + laser（紅藍雷射切過畫面） — 這套是好萊塢 dystopian sci-fi（反烏托邦科幻）的標準視覺詞彙。手持鏡頭比例上升（DALLA 全用穩定器拍出平滑鏡頭，UNTOUCHABLE 換手持搖晃） = 從「展演」變「紀實感」，視覺告訴觀眾「現在是真的危險」。close-up 占比降，全身 dance shot（拍整個身體跳舞）拉長 — 這是「成熟期 K-pop」鏡頭策略：觀眾已記得這 5 個臉，現在要看的是「身體在做什麼」。',
+        edit: '最關鍵剪接技巧叫「速度差設計」（speed ramping mismatch）：副歌 hook 段落畫面分兩層 — 背景守衛 slow motion（慢動作）爆破倒下，前景 ITZY 正常速度跳舞。同畫面、兩個時間流。這技巧不是 K-pop 發明（《300 壯士》、Zack Snyder 標誌動作），但 ITZY 用得聰明：歌曲節奏沒變、視覺速度差 = 雙層感官刺激 = 大腦過載 = 記得這畫面。叫「動靜對比公式」（dynamic contrast），是 2024 K-pop MV 當代主流。整體剪接密度 25-28 cuts/min，比 DALLA（30+）略低，但每 cut 視覺資訊量更大 — 這是「成熟」訊號：不靠快剪堆情緒，靠單畫面說故事。',
+        aesthetic: '全套美學從 DALLA 暗 4 階（攝影師術語：曝光值 EV 降 4 個 stop）。色調是「dystopian fashion」（反烏托邦時尚）：高反差（亮的很亮、暗的很暗，中間色調極少） + 金屬感盔甲（chrome / metallic 服裝） + 紅藍 laser 強對比。Y2K 元素完全砍 — 沒彩虹色塊、沒 glitter、沒 graffiti。這轉向反映 2024 K-pop 整體風潮：女團「mature concept」（成熟概念）成主流，因為一代成員年齡上來、不能再賣 teen rebellion，但又不想做 sexy 路線（YG 老路），就走「致命優雅」第三選項 — 視覺像 Dune 或 Blade Runner 的科幻時尚。',
+        concept: '歌詞「Untouchable（觸碰不到）」用「反向落地」（visual irony / 視覺反諷）執行。常規邏輯會拍「成員獨自在開放空間遠離人群」 = 字面上觸碰不到。導演反過來：物理上把成員貼身包圍（防暴盾牆），但中心仍跳舞 = 用反差告訴觀眾「Untouchable 不是身體距離、是氣場」。這「反向落地」是好導演的標誌 — 不照字面拍歌詞、找概念更深層意義。',
+        euna: 'EUNA Day Two 的「紅線案例」（不能走的路）。DALLA→UNTOUCHABLE 是「橙→黑反轉」 — 5 年從 self-love rookie 走到 dystopian mature、180 度轉向。ITZY 能這樣跳是因為 (1) 5 人團每人有獨立 fan base 撐分散風險，(2) JYP 5 年養出來的視覺資本可以承擔轉向。EUNA Day One→Day Two 千萬不能複製這結構 — 你是 solo + 才剛建立角色 + AI 身份本來就讓觀眾不確定，再來 180 度反轉 = 觀眾直接 unfollow。要走「橫向同色系進化」：暖→更暖、親切→更親切但加一層深度。縱向反轉（暖→冷 / 甜→酷）是品牌自殺，這條已寫進 v5.2 紅線。'
+      }
+    },
+    {
+      d: 3, date: '5/2 (六)', topic: 'JYP「自然系」哲學',
+      mv: ['[TWICE — What is Love? (3:38)](https://www.youtube.com/watch?v=i0p1bmr0EmE)'],
+      vid: ['[YT 搜尋「Park Jin-young JYP philosophy honesty sincerity humility」](https://www.youtube.com/results?search_query=Park+Jin-young+JYP+philosophy+honesty+sincerity+humility)（10 min 精華）'],
+      read: ['[Koreaboo — JYP looks for 3 things, not talent](https://www.koreaboo.com/news/3-important-things-jyp-looks-artists-theyre-not-talent/)', '[Saint Augustines — JYP 全球佈局 + 哲學](https://explore.st-aug.edu/exp/park-jin-young-the-architect-behind-kpops-global-takeover-jyp-and-the-man-who-transformed-music-into-a-global-phenomenon)'],
+      euna: 'JYP 跟 SM（世界觀）/ HYBE（敘事）/ YG（高冷）差最遠——是「真人感」。What is Love? 直接拿觀眾已愛的多部電影當素材 = JYP「不發明世界觀」哲學的視覺翻譯。EUNA 雖 AI，學 JYP「字面落地 + 借大眾共同記憶」這套邏輯。',
+      check: 'JYP「自然」三個元素？跟 SM/HYBE/YG 美學最遠的點？',
+      director: {
+        lens: 'What is Love? 整支 MV 用大量「電影 homage shot」（致敬鏡頭）— 每段 5-10 秒復刻一部知名愛情片代表畫面。Billboard / Soompi 整理過清單：Nayeon 演《公主日記》(Princess Diaries) Mia 角色（Sana / Mina / Jihyo 演同學 / Momo 演 BFF）、Momo 也單獨穿《樂來越愛你》(La La Land) Emma Stone 黃裙跳天文館戲、Tzuyu 化身《羅密歐與茱麗葉》(Romeo + Juliet) 魚缸初遇場景、Jihyo 復刻《人鬼情未了》(Ghost) 製陶教學戲，另含《終極追殺令》(Léon)、《麻雀變鳳凰》(Pretty Woman)、《黑色追緝令》(Pulp Fiction) 等致敬。導演保留每部電影原本的鏡頭語言（La La Land 用低角度寬鏡長拍 / Pretty Woman 用過肩跟拍 / Ghost 用近景特寫）— 整支 MV 攝影風格不統一，這在 K-pop 是大忌（破壞團體視覺一致性），但用「9 個女生對著鏡頭演她們愛的電影」貫穿，反而讓「不一致 = 概念」。攝影策略叫「集錦式攝影」（anthology cinematography）— K-pop 極罕見的選擇，因為要這樣拍必須相信「觀眾看一個鏡頭就知道在致敬什麼」，沒有這種文化儲蓄不敢做。',
+        edit: '剪接 pacing 跟著「換電影」走 — 每換一部，剪接腔調切換到該電影 genre：La La Land 段用 long take（長鏡頭 5+ 秒不切）跟原片 musical 風一致、Pretty Woman 段用 snappy cut（每 1.5 秒切）配 80s 浪漫喜劇節奏、Léon 段用 hard freeze（突然定格）配動作片律動。整支整體 22 cuts/min，但「感覺」每段都不一樣 — 這就是「genre-specific edit pacing」（依類型切換剪接節奏）。換場手法統一用「跳剪 + 換裝」（jump cut + costume change）：A 鏡頭 Nayeon 學生服、cut、B 鏡頭同位置已穿白婚紗 — 編輯 + 美術 + 服裝同步交棒，剪接點等於敘事轉場點。',
+        aesthetic: '美學是 K-pop 罕見的「跨類型拼貼」。每段獨立 color grading 配對應電影：La La Land 段低飽和金色暖光、Pretty Woman 段 80s 高彩度紅藍、Léon 段冷暗灰綠、Ghost 段燭光暗橘 — 不是 JYP 自創一套美學，是借大眾文化已愛的影像記憶。場景一比一還原（天文館 / 比佛利精品店 / 酒店浴室），戲服重現經典（Mia 制服 / Vivian 紅裙 / Mathilda 黑帽）。這跟 SM「KWANGYA 自創世界觀」是 180 度對立策略 — JYP 認為「觀眾已愛的我們重做就好」，不需要發明世界觀讓觀眾學。這是 JYP「真實 / 自然 / 真人感」哲學的視覺翻譯：不裝深奧、用大眾共鳴。',
+        concept: '歌詞「愛是什麼？」用 MV 字面回答「愛是電影裡看過的那些」— meta（後設）概念，視覺直接補完歌詞提問。常規 K-pop MV 不敢這樣字面（太直白 = 沒詩意），但 JYP 用 9 成員 × 9 部電影 = 視覺資訊量大到反而成立。這是 K-pop「字面落地」（literal grounding）的教科書 — 跟 D02 ITZY UNTOUCHABLE「反向落地」（visual irony）剛好互為鏡像。導演的賭注：觀眾對電影的情緒記憶 + 對 TWICE 的喜愛 = 雙倍情緒兌現，不需要再加 metaphor。事實證明 24 小時約 12.58M views — 概念跟視覺對得太準。',
+        euna: 'JYP「字面落地 + 借大眾記憶」邏輯可抄、但執行規格要砍 90%。9 部電影 × 9 場景 × 每人 6+ 套服裝 = TWICE 級預算（9 人共擔成本）— EUNA solo + AI 生成沒這預算。改寫成「1-2 個共同經驗錨點」 — 例如 Day Two SNAP MV 用「房間鏡子前自拍 → 朋友 cafe 對話」兩個觀眾都做過的場景代替 9 部電影。重點不是規模、是「不發明世界觀，借觀眾已愛的經驗」這條哲學底層 — 這跟 v5.2「play-led presence」的「我跟你做過同樣的事」邏輯完全 align。SM/aespa 的 KWANGYA 路線 = EUNA 紅線（已驗證 MAVE: 走死），JYP 路線 = 安全 lane。'
+      }
+    },
+    {
+      d: 4, date: '5/3 (日)', topic: 'K-pop 5 代多軸分期',
+      mv: ['[NewJeans — Hype Boy (3:00) Performance ver.1](https://www.youtube.com/watch?v=11cta61wi0g)（看 5 代 hook 範例）'],
+      vid: ['[YT 搜尋「K-pop generations explained 5th gen」](https://www.youtube.com/results?search_query=K-pop+generations+explained+5th+gen)（10 min）'],
+      read: ['[K-Crush — K-Pop Generations 1st-5th 完整 guide](https://k-crush.com/k-pop-generations-explained-complete-guide/)', '[Nylon — K-Pop Fifth Generation 是什麼](https://www.nylon.com/entertainment/k-pops-fifth-generation-is-here-what-does-that-mean)', '[KpopAtlas — generation 邊界爭議](https://www.kpopatlas.com/articles/what-kpop-generations-mean)'],
+      euna: 'NewJeans = 4.5/5 代爭議案例（2022 出道、Y2K + TikTok-first 爆紅、多人視為 5 代起點）。EUNA 走 NewJeans 那條（暖燦笑底 + Y2K + TikTok-first），不是 aespa AI-virtual 那條 — MAVE: 已驗證走死。',
+      check: '5 代 6 軸各自代表？EUNA 走哪 2 軸？aespa 屬 4 還是 5？',
+      director: {
+        lens: 'Performance ver.1 用「4:3 畫幅」（aspect ratio 4:3，舊式電視比例，2026 主流是 16:9 寬螢幕）— 第一個訊號告訴你「這不是當代 MV，這是 90s 家庭錄影帶」。鏡頭運動 90% 用「dolly + 跟拍」（穩定推軌 + 跟著走），不像 ITZY 的快速 zoom，鏡頭情緒從容、不催促。close-up 比例極低（< 20%）— 反 K-pop 慣例（K-pop 出道期一般 70%+ close-up 建立角色記憶），NewJeans 反其道用 wide shot（寬鏡）多 → 觀眾看的是「整個情境」不是「單張臉」。導演 Dongle Shin 刻意降低「偶像感」鏡頭語言 — 你看的是「5 個女生在後院跳舞」，不是「5 個 K-pop idol 在表演」。這轉向是 Min Hee-jin 美學的鏡頭執行（D12 會深入）。',
+        edit: '剪接密度 20 cuts/min（K-pop 標準 25-30、DALLA 30+），明顯放慢。技巧上用「match cut」（動作匹配剪接 — A 鏡頭手往左揮、B 鏡頭已轉到下個畫面但接住手往左揮的延續）取代 punch cut。轉場用「whip pan」（鏡頭快速橫移製造模糊過渡）— 跟 90s 家庭錄影帶風格一致。最關鍵：「無 freeze frame、無 speed ramp」 — 整支不靠特效製造記憶點，靠「自然剪接 + 編舞 + 表演」。這在 K-pop 是奢侈做法（特效便宜、表演功力貴），是 Min Hee-jin「不要用後期遮表演弱點」的具體執行。',
+        aesthetic: '4 個視覺記憶點（D13 會深入回看）這支已建立 3 個：(1) 暖光自然光（natural warm light）— 全片無棚燈打強光，多用早晨 / 黃昏自然光，色溫偏 5500K；(2) 親切低飽和（low-sat friendliness）— 服裝牛仔布 / 學院風 / 米白＋淡粉，無金屬無黑色；(3) Placeless suburbia（無國界郊區）— 場景是泳池 / 後院 / 學校走廊，刻意不指涉首爾 / 紐約 / 任何具體城市，全球 18-24 女觀眾都能投射「我家附近也有這個」。整套美學叫「Y2K nostalgia」但跟 ITZY DALLA 的 Y2K 是兩個 Y2K — DALLA 抄 Y2K 派對視覺（彩虹 + glitter + graffiti），Hype Boy 抄 Y2K 家庭錄影帶（4:3 + 自然光 + handheld）。同字不同義。',
+        concept: '「Hype Boy」歌詞是「我喜歡這個男生 hype 我」— 但 MV 沒有男生（5 個女生為主體跳舞）。視覺策略叫「object-of-affection 缺席」— 故意不拍那個被喜歡的對象，全片都是女生彼此的眼神 / 暧昧 / 玩鬧。這把歌詞「異性吸引」翻譯成「同性 friendship 共有秘密」 = 4.5 代女團「不為男性凝視做」哲學的具體執行。對比 BLACKPINK MV 常見「成員獨自挑釁鏡頭」（單體 sexy），Hype Boy 全是「群體互動」（彼此眼神交換）。這就是「Min Hee-jin Effect」的視覺核心 — 把女團 MV 從「賣給男粉看」轉向「賣給女粉投射」，跟 5 代「TikTok-first」軸是同一件事的內外面（TikTok 用戶 = 女觀眾為主）。',
+        euna: '4 個視覺記憶點是 EUNA Day Two 對標基底。直接抄 2 個：(1) 暖光自然光（你 AI render 已預設這條）、(2) Placeless suburbia（不指具體城市，跨地域投射）。差異化 2 個：(3) 親切低飽和 — EUNA 比 NewJeans 多一階「play-led」帶玩鬧感，飽和可微升 5%；(4) 編舞 — EUNA solo + AI，不能用 NewJeans 5 人群體編舞，要找「solo invite stare + 環境互動」替代（例如跟 cafe 杯子 / 鏡子 / 鏡頭自身的互動）。對「object-of-affection 缺席」邏輯：EUNA 完全可以抄 — 你的對象本來就是觀眾自己，「互動 → 你」不是「互動 → 第三人」，比 NewJeans 更內建這個 strength。5 代 6 軸 EUNA 站位：Y2K nostalgia + TikTok-first，避開 AI-virtual 那條（aespa MAVE: 已死）。'
+      }
+    },
+    {
+      d: 5, date: '5/4 (一)', topic: '練習生制度黑箱',
+      mv: ['[(G)I-DLE — TOMBOY (3:01)](https://www.youtube.com/watch?v=Jh4QFaPmdss)'],
+      vid: ['[YT 搜尋「K-pop trainee system documentary monthly evaluation」](https://www.youtube.com/results?search_query=K-pop+trainee+system+documentary+monthly+evaluation)（10 min 任 1）'],
+      read: ['[Medium — Inside the K-Pop Trainee System](https://medium.com/@yoonhj79/inside-the-k-pop-trainee-system-how-idols-are-made-dbf18bfaf981)', '[KcontentHub — 練習生 reality vs misconceptions](https://kcontenthub.com/en/trainee-system-in-k-pop-reality-vs-misconceptions/)'],
+      euna: '月評估（월말평가，每 4 週公司高層 + 教練打分）/ 排名公開 / 訓練 2-5 年 / 隨時被切。Tomboy = 練習生 → 偶像 → 拒絕娃娃化 trajectory 的視覺宣言。EUNA「跳過練習生」優勢穩定、劣勢缺真人成長感，要靠 Threads 累積人造弧線。',
+      check: '練習生月評估三維度？被切的 3 個常見原因？EUNA 怎麼人造成長弧線？',
+      director: {
+        lens: 'TOMBOY 全片 90% 是「rock band MV 視覺詞彙」— 不是 K-pop 跳舞 MV，是 90s/00s 搖滾樂團 MV 的女團翻拍。鏡頭策略：profile shot（側面拍）+ low-angle hero shot（仰角英雄鏡，從下往上拍人變高大）+ instrument close-up（樂器特寫 — 鼓棒 / 麥克風 / 吉他，但 5 個成員都不彈樂器，用「樂器 prop」當道具不當功能）。最大轉折：close-up 占比超高（>50%）但拍法不一樣 — 不是 K-pop 慣例「45 度甜美 close-up」，是搖滾風「正臉怒視 close-up」+ 嘴唇大特寫（lip close-up）。手持鏡頭比例 60%+，刻意搖晃 = 反精緻、反 doll、反 K-pop polished。導演 Samson 刻意降低「公司產品感」、拉高「band 自我表達感」。',
+        edit: '剪接 26 cuts/min — 比 NewJeans 快 30%、比 DALLA 慢 10%，落在「搖滾節奏」標準區。最關鍵技巧叫「smash cut」（粗暴接 / 重切，比 punch cut 更暴力，常配音效強拍）— 用在每次唱「I am a fucking tomboy」前一幀，配 808 鼓聲做視覺打擊感。轉場用「film burn / glitch」（底片燒灼 / 畫面雜訊）= rock MV 標誌過渡，K-pop 傳統 MV 不用。整支無 dance break long shot（無連續編舞長拍）— 這支不是 dance MV，是「態度 MV」，編舞只是 visual hook 不是主體。這跟 D01 DALLA 全片靠 dance shot 撐視覺記憶是兩套劇本。',
+        aesthetic: '美學公式叫「post-punk feminine rage」（後龐克女性憤怒）。色彩：紅黑為主、neon 紅粉點綴 + wet-look（濕髮 / 濕衣，視覺等於汗 + 雨 + 不修邊幅）。場景：摔爛電視、被打破的鏡子、賓館 neon 招牌、車庫 — 全是「壞女孩」場域，不是 K-pop 棚拍美術。服裝刻意不性感（短褲 + 男友 T-shirt + chunky boots）— 反 K-pop「sexy 概念走 YG 路線」公式，找出第三條路：「pissed-off」（生氣的）。這套美學在 2022 影響整個 K-pop — 之後 LE SSERAFIM Antifragile / IVE Kitsch 都微調這套執行，是 4 代後段最具影響力的視覺公式之一。',
+        concept: '「TOMBOY」歌詞挑戰「女生是 tomboy 不對嗎」社會 stereotype — MV 用「行為 = 答案」執行（show, don\'t tell）。Soyeon 把鏡子摔爛、Yuqi 開車碾過 doll、Minnie 浴缸抽菸（K-pop MV 罕見抽菸畫面，2022 同類抽菸鏡頭幾乎只有 (G)I-DLE 敢拍）— 這些畫面不解釋「我為什麼憤怒」，直接「我憤怒給你看」。歌詞 + 畫面 1:1 對應「show」邏輯 = K-pop「攻擊性歸還法」公式。Tomboy 不是 (G)I-DLE 第一支 attitude MV（前作 LATATA 也走攻擊路線），但這支把態度做到當期上限，2022 第三季全球 viral 第一首 K-pop。Cube Entertainment 沒有 SM/JYP/HYBE/YG 規模，靠 Soyeon 自製 + 強烈視覺攻擊力打對等戰。',
+        euna: 'EUNA 紅線案例第二集（D02 ITZY UNTOUCHABLE 是第一個）。Tomboy「攻擊性歸還」邏輯跟 EUNA「play-led presence」完全相反 — 你不是用憤怒對抗世界，你是用邀請進入世界。但「show, don\'t tell」這個結構性原則可以抄：EUNA 不需要解釋「為什麼我這樣」，直接「我這樣做給你看」。例如「我喜歡 cafe 的 oat latte」不需要說明，直接 5 秒鏡頭拍 EUNA 在 cafe 拿 oat latte 自拍 = 觀眾自己 land。「post-punk feminine rage」全套美學 EUNA 完全不能碰（紅色 + neon + 摔爛東西 + 抽菸一個都不能用）— 這是品牌底線。對「練習生 → 偶像」trajectory：EUNA 沒走練習生路是優勢（不需要被工業壓力雕琢），但對應劣勢 = 「沒被觀眾看過從不會到會」的成長弧線，要靠 Threads 連續貼文「人造」這個弧線。'
+      }
+    },
+    {
+      d: 6, date: '5/5 (二)', topic: '生存節目戰場：KATSEYE / Pop Star Academy',
+      mv: ['[KATSEYE — Touch (3:02)](https://www.youtube.com/watch?v=l9CZykYZkOQ)'],
+      vid: ['[YT 搜尋「Pop Star Academy KATSEYE Netflix recap」](https://www.youtube.com/results?search_query=Pop+Star+Academy+KATSEYE+Netflix+recap)（10 min；fallback：[Netflix Tudum 官方介紹](https://www.netflix.com/tudum/pop-star-academy-katseye)）'],
+      read: ['[Netflix Tudum — KATSEYE 20 trainees 介紹](https://www.netflix.com/tudum/articles/pop-star-academy-katseye-trainees-cast-instagrams)', '[KATSEYE Wiki — Pop Star Academy 結構](https://katseye.fandom.com/wiki/Pop_Star_Academy:_KATSEYE)'],
+      euna: 'fandom 從 day 1 綁住的「人物弧線敘事」邏輯。KATSEYE = HYBE × Geffen 全球選秀，120,000 報名者篩到 20、最後 6 位。EUNA 沒有 survival show，但可學 episodic storytelling — Threads 連續貼文 ≈ mini Pop Star Academy。',
+      check: '生存節目 vs 直接 debut fandom 黏度差？KATSEYE 6 國 6 人結構為何必要？EUNA 怎麼人造這套敘事？',
+      director: {
+        lens: 'Touch 是 K-pop MV 罕見的「美國導演視角」— Cody Critcheloe（KC 美國導演，曾為 Robyn / MGMT / Charli XCX 拍 MV）執導。鏡頭語言比典型 K-pop 多兩個元素：(1)「美式 portrait shot」（美國人像鏡頭，從略低角度拍臉、臉填滿 60% 畫面、背景模糊 — Glamour magazine 風） — K-pop 慣例 1:1 構圖將臉置中，這支用 rule-of-thirds（三分構圖）讓臉偏一邊；(2)「街頭紀實感」（street docu feel）— 手持 + 自然光 + 路人入鏡、非 K-pop 棚拍習慣。6 人團員每個都有獨立 hero shot（個人特寫鏡頭）平均分配 — 反映 KATSEYE 全球選秀的多元（美國 / 菲律賓 / 韓國 / 瑞士 / 印度血統），每個人都是不同國家粉絲的 entry point，不能像韓國女團偏寵 visual 1 號。',
+        edit: '剪接密度 22 cuts/min — 比 K-pop 標準（25-30）慢 15-20%，更接近美式 pop MV（20）。技巧主力是「rhythmic cut」（節奏剪接 — cut 點壓在 808 重拍上）+「whip pan transition」（跟 NewJeans 一樣但這支更暴力，模糊量更大）。整支用 1 個關鍵 set piece 撐視覺記憶：成員 6 人在 neon-lit 街道做 unified group movement（統一群體動作）— 這是 K-pop「signature shot」（標誌鏡頭）邏輯，但背景換成美式都市夜景而非韓國棚拍。轉場無 K-pop 標誌 punch cut / freeze frame — 整體更「flow」少「punctuate」（連貫多、強調少）= 美式 R&B MV 的剪接哲學。',
+        aesthetic: '美學是「Y2K nostalgia + American urban」混血 — 不是純韓系也不是純美系。色調：高反差 neon（紅藍粉紫）+ 黑色都市夜景，像 NYC / LA 街頭夜晚而不是首爾。服裝：mesh + chunky chains + low-rise 牛仔，Y2K 標準制服，但配色比 ITZY DALLA 暗（紅金 vs 紅黑）— 反映 KATSEYE「成熟一階」定位。場景全室外街拍 + 棚內 club，無校園 / 後院 / 自然光（NewJeans 慣例）— 故意切割 NewJeans「鄰家女孩」路線。這是 HYBE 內部產品差異化：NewJeans = warm + Asian-coded suburban，KATSEYE = cool + global urban，兩團不互相吃市場。',
+        concept: '「Touch」歌詞是「想要被 touch」 — 美式 R&B 直球但 MV 把「touch」做成多義詞：(1) 物理碰觸（成員彼此手碰肩、舞蹈動作互相 touch）；(2) 演算法 touch（neon 城市 = 手機 / TikTok / 滑動 / push notification 隱喻）；(3) 全球觀眾的 reach（不同國家 fans 可以 touch 到她們 = 全球選秀邏輯翻譯）。3 層意義疊加 = HYBE 全球化團體必備「跨文化 readability」（每個市場都有 entry point）。這支 24 小時 14M views 在出道女團裡屬中段，但持續長尾（年底 100M+）— 全球團模式的長線勝。生存節目給 fandom 從 Pop Star Academy 階段就投入情感，MV 出來時不是「新團 debut」是「我看著她長大的人 debut」。',
+        euna: 'KATSEYE 對 EUNA 是「比較對照」（不是直接對標也不是紅線）。可學的是「全球化 readability」邏輯：每個 element 都要有「外國觀眾也 land」的入口 — EUNA Day Two 不能只用韓系 cute 元素（觀眾範圍太窄），要混 1-2 個跨文化元素（cafe 文化 / 自然 / 旅行片段 / 流行音樂引用）。KATSEYE 視覺整套不能抄（高 contrast neon + 都市夜景 = EUNA 紅線），但「6 個成員平均 hero shot」邏輯反向用：EUNA solo 可以「同一個人 6 個面向 hero shot」（早晨 / cafe / 工作 / 朋友 / 夜晚 / 獨處）= 多面向 readability。對「人造成長弧線」：EUNA Threads 連續貼文等於「mini Pop Star Academy」 — 觀眾從第 1 篇看到第 100 篇 = 累積投資 = 出 SNAP 那天他們也跟著哭。'
+      }
+    },
+    {
+      d: 7, date: '5/6 (三)', topic: 'W1 整合 self-write — 200 字',
+      mv: ['[YUNA — Ice Cream (3:21)](https://www.youtube.com/watch?v=x0FwbTiD3iA)'],
+      vid: ['（W1 整合日，無新影片）'],
+      read: ['寫 200 字「ITZY + JYP + 5 代 + EUNA 定位草稿」 — 5 行 template：ITZY 1 句 / JYP 美學 1 句 / 5 代 EUNA 軸 1 句 / 該抄 1 條 / 不該抄 1 條。'],
+      euna: 'YUNA Ice Cream = v5.2 暖邊界紅線（2026-03-23 solo debut）。D01 街頭發掘那個 maknae 8 年後個人首作。寫 EUNA 定位時這首是「不能比這更甜」的 ceiling case，聽著它寫 6 天觀察壓成的定位 v0。',
+      check: '寫完讀一遍，自己有沒有 land？最弱的一句改在哪？YUNA solo 跟 ITZY 群體拍法差最大的 1 點？',
+      director: {
+        lens: '⚠️ 注意：MV 2026-03-23 才釋出 6 週，深度第三方視覺分析還少。下面是基於 JYP solo debut 慣例公式 + bubblegum pop genre 慣例 + YUNA 8 年 ITZY 視覺累積 + 官方 MV 公開內容的整合分析，不是定論 — 寫 EUNA 定位時要自己看一遍 MV 對照。從官方公開鏡頭看：YUNA solo 走「single-subject intimacy」（單一主體親密度）— 這是 ITZY 5 人合體不可能有的拍法。鏡頭距離平均比 ITZY MV 近 20-30%（更多 medium close-up + true close-up），solo 視覺資訊量本來就少（1 個臉 vs 5 個臉），導演必須靠「拍細節」補足。導演 Yoon Seung-rim（Rigend Film）跟 JYP 製作體系合作多年，會走「親密單體」路線而不是 SM solo MV「神話包裝」（如 KARINA solo 偏抽象高概念）。',
+        edit: 'bubblegum pop genre 標準剪接密度約 24-28 cuts/min — 比 NewJeans 暖光路（20）快、比 ITZY DALLA（30+）慢。這個「中速」剛好是 v5.2「暖邊界」的剪接落點：不催促但保持輕快。可預期關鍵技巧：「rhythmic match cut」配副歌 + 「hand-held movement」配 verse — 跟 JYP「真人感」哲學一致。對比 ITZY DALLA 的 freeze frame + punch cut（D01）這支應該完全不用，靠輕快的 cut-on-beat 撐節奏感。',
+        aesthetic: 'bubblegum pop solo debut 公式色：粉紅 / 米白 / 薄荷綠 / 奶油黃 — 高明度低飽和（high lightness low saturation）= 視覺甜但不膩。預期場景：cafe / 海邊 / 房間 / 街頭 — 「日常但精修」公式。服裝：vintage T-shirt + 短裙 / 連身洋裝 + 編髮，避免 sexy / mature 元素 — 因為 YUNA 8 年 ITZY「maknae 角色」累積，solo debut 順著走「鄰家妹妹」延伸不撕裂角色。這跟 D01 DALLA 的高彩度 Y2K 派對視覺、D02 UNTOUCHABLE 的 dystopian 黑系都不同 — YUNA solo 是 ITZY「另一條沒走的路」（如果 5 人沒有走 mature concept 而走 NewJeans 暖光路會長什麼樣）。',
+        concept: '「Ice Cream」直接題目「冰淇淋 = 夏天簡單快樂」 — 概念極輕，刻意不深。JYP solo debut 慣例：第一支 solo MV 不發深奧概念，只展示「她一個人時是誰」 — 留給後續作品做概念加碼。這是 K-pop solo debut「漸進加碼」公式，跟 BTS / NewJeans「一上線就世界觀」是相反路線。Ice Cream MV = 「這 8 年妳看到的 maknae，現在獨自在那邊吃 ice cream，妳跟她一樣有過這個夏天嗎」 — 共同經驗錨點 + 親切感雙重兌現。本支也是 Day Two 結束時的視覺 ceiling case：所有歌詞 / 鏡頭 / 美學的「不能比這更甜」上限。',
+        euna: '⭐ v5.2「暖邊界對標」的具體聲音 + 視覺。Day Two 寫作時，這首是「不能比這更甜」的 ceiling case。聽完 + 看完 MV 後，做 1 件事：在 Day Two SNAP MV brief 寫下「3 件 YUNA 已做了我不能再加的事」 — 例如 (1) 粉紅 cafe 場景 / (2) 編髮 + 可愛短裙 / (3) 純真笑容直視鏡頭 ≥ 5 秒。EUNA 不是要「做更甜的版本」，是要「在 YUNA 暖點上多一階互動張力」 — 這就是 v5.2「play-led」相對 YUNA「sweet」的差異化點。整合日 200 字 self-write 時這個比較邏輯是核心 — 不是「我會做什麼」，是「YUNA 已做了什麼 + 我多哪一階」。'
+      }
+    },
+
+    // ===== W2 — 4 大社 + EUNA 對標 NewJeans 深度 =====
+    {
+      d: 8, date: '5/7 (四)', topic: 'HYBE 帝國 multi-label',
+      mv: ['[LE SSERAFIM — Perfect Night (2:54)](https://www.youtube.com/watch?v=hLvWy2b857I)（v5.2「朋友感」對標）'],
+      vid: ['[YT 搜尋「HYBE multi-label structure ADOR Source BIGHIT」](https://www.youtube.com/results?search_query=HYBE+multi-label+structure+ADOR+Source+BIGHIT)（10 min）'],
+      read: ['[Korea Times — HYBE / ADOR multi-label 衝突分析](https://www.koreatimes.co.kr/entertainment/k-pop/20240423/dispute-between-hybe-ador-ceo-highlights-challenges-in-multi-label-system)', '[HYBE 官方 Business 介紹](https://hybecorp.com/eng/company/business)'],
+      euna: 'HYBE = BIGHIT MUSIC（BTS）/ Source（LE SSERAFIM）/ Pledis（SEVENTEEN）/ ADOR（NewJeans）/ BELIFT（ENHYPEN）/ KOZ / Geffen（KATSEYE）6+ label。Perfect Night 是 Source × OVERWATCH 2 全球品牌合作 = HYBE「label 各自打全球」範例。Hyling Studio 未來可多 IP 並行，但 ADOR 案警告母公司 vs label 創意分歧會炸。',
+      check: 'HYBE 6 label 各自定位？Min Hee-jin vs HYBE 衝突點 3 個？Hyling 怎麼避免？',
+      director: {
+        lens: 'Perfect Night 鏡頭策略叫「friend-group POV」（朋友視角）— 全片像 5 個女生互相用手機 / DSLR 拍對方，camera 不是「外部觀察者」是「群體成員之一」。鏡頭距離平均 medium close-up（中近景），無 K-pop 慣例的全身 dance shot 主導 — 因為這支「朋友感」優先於「dance showcase」。手持比例 70%+，刻意保留輕微晃動 = 「真的朋友拍的」感。OVERWATCH 2 角色穿插 inserts（插入鏡頭，遊戲角色與成員同框）= HYBE 全球化 IP 共生範例 — 不是 LE SSERAFIM 在 OW 世界，是 OW 角色到 LE SSERAFIM 朋友圈，誰是主誰是賓很清楚。',
+        edit: '剪接密度 24 cuts/min — 4 代後段「朋友感」典型節奏，不快不慢。最關鍵技巧：「social-media match cut」（社群媒體式匹配剪接）— 像 IG Reels 連續滑動感，A 鏡頭結尾的動作 / 顏色 / 構圖直接接 B 鏡頭開頭。配 Vegas / 夜店 neon 段落用 strobe edit（快速閃爍剪接）製造派對感。整支無 dystopian punctuation（如 ITZY UNTOUCHABLE 的 hard freeze），保持 flow。這跟 D02 ITZY 高張力剪接是「同公司不同 label 不同質感」的對比示範。',
+        aesthetic: '美學是「Y2K nightlife + LA/Vegas urban」。色調：暖橘霓虹 + 紫粉 + 黑底夜景 — 比 NewJeans 暖光路熱、比 BLACKPINK 紅黑冷。場景：rooftop bar / 夜店 / 跑車 / 高樓街景 — 全是「20+ 城市夜晚」 = 故意打掉 NewJeans「青少年校園」定位，做差異化。服裝走 Y2K nightclub（短裙 + 金屬感 + 短靴），但配色比 BLACKPINK 飽和度低、輪廓比 BLACKPINK 軟 — 「成熟但好接近」的中間值。這就是 HYBE multi-label 內部美學差異化：每 label 占住一個「年齡 × 場域」象限，不互相吃。',
+        concept: '「Perfect Night」= 「跟朋友的完美夜晚」— 概念極清晰：友誼 + 出去玩 + 不需要對象。BLACKPINK MV 慣例「酷女個人挑釁」這支完全沒有，全片是「群體互動 / 笑 / 跳舞 / 夜店 / 開車」 — 從頭到尾沒有單體展示性感畫面，符合 4.5 代「不為男性凝視做」哲學（NewJeans 同邏輯）。OVERWATCH 2 合作不只商業 deal，是「遊戲角色 = 朋友群一員」概念落地 — 把 IP 合作做成敘事，不是 banner 廣告。這 24 小時 35M+ views 的成功 = HYBE 商業 IP × K-pop 朋友感的雙引擎。',
+        euna: 'Perfect Night 是 v5.2 列名「朋友感對標」。可抄 3 件：(1)「friend-group POV」鏡頭視角邏輯 — EUNA solo 改成「觀眾就是朋友視角」，camera ≈ 觀眾的眼睛，不是 cinema 旁觀者；(2) 暖橘 nightlife 色不抄但「不為男性凝視做」哲學底層直接複用；(3) IP / brand 合作做成「角色 = 朋友圈一員」邏輯。不能抄：夜店 / Vegas / 短裙 / 金屬服裝整套（都是 EUNA 紅線 — 跟 v5.2 暖燦笑底直接衝突）。HYBE 多 label 結構對 Hyling Studio：未來不要把所有 IP 綁在 EUNA 一人身上，但每 IP 之間要有清晰象限差異，不要互相吃市場。'
+      }
+    },
+    {
+      d: 9, date: '5/8 (五)', topic: 'SM 體系：SMP + KWANGYA 世界觀',
+      mv: ['[aespa — Supernova (2:54)](https://www.youtube.com/watch?v=phuiiNCxRMg)'],
+      vid: ['[YT 搜尋「aespa KWANGYA universe SMCU explained」](https://www.youtube.com/results?search_query=aespa+KWANGYA+universe+SMCU+explained)（10 min）'],
+      read: ['[Koreaboo — SMCU 與 KWANGYA Universe 完整 guide](https://www.koreaboo.com/lists/smcu-kwangya-universe-explanation-aespa-nct-smentertainment-guide/)', '[KpopStarz — KWANGYA 在 SM 3.0 是否消失](https://www.kpopstarz.com/articles/311354/20230209/kwangya-ending-pink-bloods-speculate-changes-sm-3-0.htm)'],
+      euna: 'SM 抽象世界觀 = EUNA anti-pattern。Supernova（2024 Armageddon 主打）是 aespa 從「太抽象觀眾不買單」翻身的關鍵作。一人 AI + 抽象宇宙 = 已驗證走死路（MAVE: 沉沒）。EUNA 必走「具體日常」。',
+      check: 'SMP 是什麼？aespa KWANGYA 怎麼從危機救回來？SM 3.0 為什麼出現？',
+      director: {
+        lens: 'Supernova 鏡頭語言全片「sci-fi epic」（科幻史詩）規格：低角度仰拍 + 寬鏡 establishing shot（建立全景）+ 大量「電腦特效插入」（VFX inserts）— 太空 / 黑色洞穴 / 數據流 / 宇宙能量光束 CGI。close-up 拍法刻意「machine-like」（機械感）— 臉打強光 + 高反差 + 後製加金屬高光 = 把成員拍成「半人半 AI」。這跟 NewJeans 的「自然光朋友感」是 K-pop 兩極端 — Supernova 拍的是「神話人物」，Hype Boy 拍的是「鄰家女孩」。SM 御用製作群長期累積這套 sci-fi 視覺資本（從 SHINee → EXO → NCT → aespa）。',
+        edit: '剪接密度 28-30 cuts/min — 比 NewJeans 多 50%，跟 ITZY DALLA 同檔次。技巧主力：「VFX cut」（特效切，A 鏡頭融入 CGI 元素再切到 B）+「mirror match cut」（4 成員從不同角度做同動作組合剪）— 強化「不是 4 人，是 4 個版本」概念。副歌前 1 拍用 hard punch cut + flash-frame（白閃幀） = SMCU 標誌進副歌儀式。整支無 long take（無長鏡頭）— 這是「神話片」剪接哲學：不讓觀眾在單畫面停留太久，靠快剪堆積敘事張力。',
+        aesthetic: '美學是「dystopian tech-noir」（反烏托邦科技黑色）：色調黑紫 + 金屬青 + 霓虹粉，反差極高。場景全部 CGI / 棚拍 — 太空 / 平行宇宙 / 抽象洞穴 / 數據海，沒有任何「真實地球」場景。服裝重金屬感（chrome / latex / 黑皮）+ 解構式剪裁，是 high-fashion runway × cyberpunk。這套美學是 SM 自 SHINee → EXO → NCT → aespa 累積 15 年的「神話美學工業」 — 觀眾要先「學會」KWANGYA / FLAT / æ 這些 SM 自創詞才能真正 enjoy。這就是 SM「lore engine」（敘事引擎）的成本：高 entry barrier，但一旦進入就極難跳出。',
+        concept: '「Supernova」歌詞「我是超新星」+「Armageddon」整張專輯主題 — MV 用「宇宙級能量爆發」字面落地：4 個 aespa 在虛擬空間釋放能量、面對宇宙危機（不是直接對打 Black Mamba 蛇形角色，是 SMCU 一貫「能量 / 平行 / aes / KWANGYA」語彙）。Black Mamba 是 SMCU 從 2020 鋪設的反派背景，但 Supernova 不直接做戰鬥場面，而是「能量積累 / 突破」mood piece。觀眾需要 SMCU 累積才能完整 land 細節，但副歌記憶點極強，可以單純當流行歌入門。1 億 views 在 11 天 = SMCU 學習曲線終於對流量。',
+        euna: '⭐ EUNA 第三集紅線案例（D02 UNTOUCHABLE / D05 TOMBOY）。SM「lore engine」需要 3-15 年累積、母公司全力 backing、4-5 人團共擔 entry barrier — EUNA solo + AI 完全沒這 3 個條件。MAVE: 已驗證走這條死路（純 AI 4 人 + 抽象宇宙 + 沒人懂 = 沉沒）。EUNA 必走 JYP 路（D03 字面落地 + 借大眾記憶）+ ADOR 路（D12 具體日常）。可從 SM 學的只有 1 件：「重複出現的記號」（recurring motif）邏輯 — EUNA 也可以有專屬視覺記號（特定 cafe 杯 / 特定髮型 / 特定動作 / 特定字幕字型），但不能升級成「世界觀」。記號是錨點、世界觀是迷宮。'
+      }
+    },
+    {
+      d: 10, date: '5/9 (六)', topic: 'JYP 深度（EUNA 對標主社）',
+      mv: ['[NMIXX — O.O (3:01)](https://www.youtube.com/watch?v=3GWscde8rM8)（v5.2「副歌變速」對標）'],
+      vid: ['[YT 搜尋「JYP entertainment 30 years documentary Park Jin-young」](https://www.youtube.com/results?search_query=JYP+entertainment+30+years+documentary+Park+Jin-young)（10 min）'],
+      read: ['[J.Y. Park Wikipedia — 哲學 + 製作觀](https://en.wikipedia.org/wiki/J.Y._Park)', '[Saint Augustines — JYP 全球佈局](https://explore.st-aug.edu/exp/park-jin-young-the-architect-behind-kpops-global-takeover-jyp-and-the-man-who-transformed-music-into-a-global-phenomenon)'],
+      euna: 'ITZY / NMIXX / TWICE / DAY6 / Stray Kids 在 JYP 的位置 — 都不走世界觀，都走「真人感」。NMIXX O.O「MIXX POP」副歌 50 秒處從 punk → trap → orchestra 三段切拍 = JYP 近年最大膽的音樂結構實驗。EUNA SNAP 副歌可借變速結構但要更圓滑（O.O 商業反應分歧）。',
+      check: '為什麼 ITZY/NMIXX 是 JYP 合適招牌？NMIXX 變速結構怎麼移植到 EUNA SNAP 副歌？商業教訓 1 條？',
+      director: {
+        lens: 'O.O 鏡頭策略叫「genre-switch shot grammar」（類型切換鏡頭文法）— MV 跟著歌曲的 genre 切換改變鏡頭語言。第一段 punk rock 段用快速 zoom + 強光對比 + 手持搖晃；中段切 trap 段用低角度 hero shot + slow-mo + 街頭場景；末段 orchestra 段用對稱構圖 + 寬鏡 + 戲劇燈光。整支等於 3 個 mini MV 黏一起，K-pop 罕見。close-up 比例 50% 屬中等，但每段拍法都不一樣 — 中段 trap 拍法偏 hip-hop MV 風（lens flare + 面具 + 黑金 jewelry）、末段 orchestra 偏 cinematic 高雅（柔光 + 古典場景）。導演（JYP 御用團隊）刻意讓「視覺結構 = 音樂結構」字面對應。',
+        edit: '剪接密度 30+ cuts/min（屬最快檔），但分段內速度不同：punk 段 35/min（極快）、trap 段 22/min（中慢）、orchestra 段 28/min。每次 genre 轉換用「hard cut + 全片變色」（A 鏡頭結束、B 鏡頭瞬間整段色調變另一套） = 視覺等於耳朵聽到的 genre 切換。這技巧在 K-pop 罕見因為「不一致 = 觀眾迷路」是大忌，但 JYP 用 NMIXX 7 人多元組合（每個 genre 段不同成員 lead）把「不一致」變成「炫技」 — 結果聽眾仍迷路，O.O 商業反應低於預期 = JYP 學到的教訓。',
+        aesthetic: '美學是「genre-mashup」（類型混合）— 每段獨立美學公式但同時必須讀得出「都是 NMIXX」。這個平衡靠 3 件統一：(1) 7 個成員的固定髮色 / 妝容（hair color identity 不變）；(2) 共同 logo color palette（紅黑金 = NMIXX 標誌色，每段都有出現）；(3) 共同 production design language（即使場景換、傢俱 / 道具的設計語言一致）。這套「分散 + 錨點」邏輯是 JYP 對「mixx」概念的視覺執行。對比 SM「全 MV 一致美學 + 抽象世界觀」，JYP 走「全 MV 多套美學 + 具體 genre 標籤」 — 兩條 4 代後段不同路。',
+        concept: '「O.O」概念叫「MIXX POP」 — 一首歌混 3 個 genre = 拒絕 K-pop「一首一 genre」公式。歌詞「驚訝的 O.O 表情」+ 視覺「3 個世界線快速切換」字面對應。但這實驗的商業教訓：concept 太抽象（「為什麼要混 genre」觀眾沒答案）+ 副歌記憶點被分散（3 段都記不住）= O.O 24 小時 viewership 未達 NMIXX debut 預期。JYP 後續 NMIXX 作品（Love Me Like This / Roller Coaster）大幅降低 mixx 強度 = 學到「炫技 vs 易記」的取捨。對 EUNA 戰略意義：JYP 也會做錯，學它的哲學底層（真實 / 字面 / 自然）但不要盲抄它的最新實驗。',
+        euna: '⭐ EUNA SNAP 副歌變速可從 O.O 學 2 件、避 1 件。可學：(1)「genre 切換 = 視覺切換」對應邏輯 — SNAP 副歌中段如有切拍，視覺場景 / 色調 / 鏡頭也要切換（不要視覺保持一致而音樂亂）；(2)「分散 + 錨點」邏輯 — 即使副歌變速，EUNA 角色 identity（髮型 / 服裝色 / 動作習慣）必須統一，提供觀眾錨點。要避：(3) 不要學 O.O 的「3 段都不夠長」 — SNAP 變速段最多 1 個 transition，不要 2 個以上。商業底線：易記 > 炫技，這是 O.O 教給 NMIXX 的、也是教給 EUNA 的。JYP「真實 / 字面」哲學是 EUNA 主軸 lane，但執行要 NewJeans 級的圓潤，不要 NMIXX 級的銳利。'
+      }
+    },
+    {
+      d: 11, date: '5/10 (日)', topic: 'YG 風格（EUNA 紅線）',
+      mv: ['[BLACKPINK — How You Like That (3:17)](https://www.youtube.com/watch?v=ioNng23DkIM)'],
+      vid: ['[YT 搜尋「YG entertainment style decoded BLACKPINK aesthetic」](https://www.youtube.com/results?search_query=YG+entertainment+style+decoded+BLACKPINK+aesthetic)（10 min）'],
+      read: ['[BLACKPINK Wikipedia — 美學 + 公司 strategy](https://en.wikipedia.org/wiki/Blackpink)', '[How You Like That MV Wikipedia](https://en.wikipedia.org/wiki/How_You_Like_That)'],
+      euna: 'YG 高冷霸氣 = EUNA v5.2「不冷化」紅線。How You Like That 24 小時 86.3M views（當時史上最快），但成功本身定義了 EUNA 不能走的形狀。今天目標：把「不能變這個」變得超具體。',
+      check: 'YG 三關鍵詞？EUNA 不能走的 3 個結構性原因？BLACKPINK 視覺記憶點 5 個各是？',
+      director: {
+        lens: 'How You Like That 鏡頭策略叫「fashion magazine cinema」（時尚雜誌電影感）— 全片像 Vogue 跨頁變影片。close-up 占比 65%+，但每個 close-up 都是「fashion editorial」拍法（柔光 + 高飽和口紅 + 完美瞳孔光點）。鏡頭運動少（dolly + crane 為主），刻意「靜止崇拜」 = 把成員拍成「神像」而不是「人」。手持鏡頭幾乎為零、自然光幾乎為零 — 全棚拍 + 設計光，控制每一寸畫面。最關鍵：「solo hero shot 平均分配」公式 — 4 成員每人都有 2-3 個獨立挑釁鏡頭，明確個體 identity（vs Hype Boy 的「群體互動」）。導演 Seo Hyun-seung（Hyun Seung Seo）是 YG 御用，跟拍 BLACKPINK 從 BOOMBAYAH 到 Lovesick Girls。',
+        edit: '剪接密度 32 cuts/min — 比 K-pop 標準快 30%，跟 ITZY DALLA 同級。技巧主力：「punch cut on 808」（每個重拍一刀切）+「flash cut」（單幀白閃過渡）+「fashion freeze」（成員擺 pose 1 秒定格）。整支無 long take（無長鏡頭超過 2 秒）— 不讓觀眾在任何畫面停留思考，靠快剪堆積「酷」感。轉場無 NewJeans 式 whip pan（鏡頭轉動模糊），全用 hard cut（硬切）— 視覺等於耳機重低音的衝擊力。這套剪接哲學叫「visual maximalism」（視覺最大主義）— 每秒鐘塞滿資訊，跟 Min Hee-jin「自然不堆疊」是兩極對立。',
+        aesthetic: '⭐ EUNA 紅線教科書範例。色彩公式：紅 + 黑 + 金 — 占畫面 70%+，藍 / 暖橘 / 粉幾乎不出現。場景：黑暗王座大廳 / 金色佛像 / 神話建築 / 高級時尚 set — 全是「神話 / 高級 / 不可觸及」的視覺符號。服裝是 Couture 級 high-fashion（Burberry / Chanel / Vivienne Westwood + YG 內部設計），單套服裝預算可達數千美金。妝容紅唇 + 煙燻眼 + 鋒利眉，刻意做「成熟 + 冷酷」對比觀眾的「年輕 + 親近」想像。這套「YG 美學」累積 15 年（2NE1「I Don\'t Care」就有雛型）— 是 K-pop 4 個帝國裡識別度最高、也最難跳出的視覺資本。',
+        concept: '「How You Like That」歌詞「妳怎麼喜歡這個版本的我」+ MV 神話 hero\'s journey 字面落地：成員從低谷 → 戴上王冠 → 重返戰場。「冷酷霸氣 + 反抗 + 終於勝利」三段式敘事 = YG 標準女團「empowerment narrative」公式。對比 NewJeans「不為男性凝視做」是兩套截然不同的 empowerment：YG 走「我比男人更強」（仍以男性世界為比較對象），NewJeans 走「我跟男人無關」（直接跳出比較框架）。哪個對哪個錯沒答案，但對 EUNA 是有答案的紅線題。',
+        euna: '⭐ 整套 YG 美學 = EUNA 不能走的 5 條結構性紅線：(1) 紅黑金色彩 — 暖色系（米白 / 淡粉 / 暖橘）EUNA 主軸完全衝突；(2)「靜止崇拜」鏡頭 — EUNA 是「play-led 互動」，靜止 = 死亡；(3) 32 cuts/min 快剪 — EUNA 24-26 適中，再快 = 不親近；(4)「神話 hero\'s journey」敘事 — EUNA 不需要打敗誰，做自己就是 narrative；(5) Couture 級 high-fashion 服裝 — EUNA AI render 預算外，且觀眾投射「我認識的人」需要可達服裝（Zara / cafe outfit 級）。BLACKPINK 公式精緻但「壓抑真人感」 — EUNA 主賣點就是真人感（v5.2 play-led），抄 YG = 自殺。寫下 5 條紅線是 W2 D11 的具體 deliverable。'
+      }
+    },
+    {
+      d: 12, date: '5/11 (一)', topic: '⭐ NewJeans 革命 1：Min Hee-jin Effect（製作思維）',
+      mv: ['[NewJeans — Attention (3:00)](https://www.youtube.com/watch?v=js1CtxSY38I)'],
+      vid: ['[YT 搜尋「NewJeans saga Min Hee-jin documentary」](https://www.youtube.com/results?search_query=NewJeans+saga+Min+Hee-jin+documentary)（任 1 段 production / aesthetic 主題）'],
+      read: ['[Korea Herald — Min Hee-jin Effect 全文（必讀）](https://www.koreaherald.com/article/2946178)', '[Fast Company — Min Hee-jin 創作 NewJeans 訪談](https://www.fastcompany.com/91113146/k-pops-leading-company-has-declared-war-on-itself-this-never-seen-interview-profiles-the-creative-legend-at-the-center-of-it)'],
+      euna: '⭐ EUNA 創作流程 master class — 整套課表最重要 1 天。Attention MV 直接在沒人知道成員名字的狀態下空降，第二支 Hype Boy 才用 4 個 character version 一次公佈所有人。444K+ 預購量級 + 311K 首週銷量（女團 debut 紀錄）= 內容驅動 / 視覺優先 / 不靠傳統 PR 的商業驗證。',
+      check: 'Min Hee-jin 跟 SM/JYP/YG 三點製作差異？哪一點 EUNA 已在做？哪一點還能複製？',
+      director: {
+        lens: 'Attention 是 NewJeans 第一支 MV，建立「Min Hee-jin Effect」的鏡頭基本款。鏡頭策略反「K-pop debut MV 慣例」3 條：(1) 不用 50%+ close-up 建立角色記憶 — Attention close-up 比例約 30%，wide shot 主導；(2) 不用棚拍光 — 全片自然光（早晨黃光 / 黃昏紫光 / 室內鎢絲燈）；(3) 不用炫技運鏡 — 90% 用 dolly + handheld 自然移動，無 zoom / crane / drone。Attention 導演為 Heewon Shin（NewJeans 系列導演之一，與 Shin Woo-seok / Dolphiners Films 在後續 Ditto / ETA 等作平行運作）— 把「不像 K-pop」當美學核心。鏡頭距離平均比同期 4 代女團（IVE / NMIXX / LE SSERAFIM debut）遠 30-40% = 觀眾從一開始就學會「看整個情境，不是只看臉」。',
+        edit: '剪接密度 18-20 cuts/min — 整個 K-pop 4-5 代最慢的 debut MV 之一（業界 25-30 標準）。技巧反 K-pop：無 punch cut（無重切）/ 無 freeze frame（無定格）/ 無 speed ramp（無變速）— 三大 K-pop MV 標誌技巧整套不用。轉場 95% 用「invisible cut」（隱形剪接，cut 點壓在動作中段不被察覺）+ 偶爾 whip pan（鏡頭橫移）。整支感覺像「沒有剪接」 — 這是高難度做法（單鏡頭表演功力必須夠），不是低成本。Min Hee-jin 的賭注：「觀眾被慢節奏吸引比被快節奏震驚更難忘」 = 1 年後驗證為對。',
+        aesthetic: '⭐ 整個 4.5 / 5 代 K-pop 美學主導範式（dominant aesthetic paradigm）的第一支執行作。4 個視覺記憶點全到位：(1) 暖光自然光；(2) 親切低飽和；(3) Placeless suburbia；(4) 簡化編舞（D13 深入）。色調全片 5500-6000K（中性偏暖），刻意避免 K-pop 慣用的 3000K（強暖）/ 7000K+（強冷）兩極端。服裝走「Y2K vintage」但低飽和 — 棕色 / 米白 / 淡藍 / 米黃，沒有任何純紅 / 純黑 / 金屬色。場景：海邊 / 廢棄遊樂園 / 校園走廊 — 「2000 年代亞洲家庭錄影帶感」的視覺人類學翻譯。Min Hee-jin 在 Korea Herald 訪問講的「visual storytelling 一致性」就是這 4 條。',
+        concept: '「Attention」歌詞「請看我」+ MV 概念「青少年女生用底片相機 / 家庭錄影帶記錄日常」 = 「妳要的 attention 不是 K-pop 慣例的 sexy / strong / cute，是 nostalgic / familiar / quiet」。這個 reframe 是 Min Hee-jin Effect 的概念核心。對比 BLACKPINK MV 的「神話 hero\'s journey」(D11) 是 180 度反轉 — BLACKPINK：「妳怎麼喜歡這個強大的我」；NewJeans：「妳記得這個鬆鬆的下午嗎」。一個高、一個低；一個推、一個拉；一個賣 power、一個賣 nostalgia。MV 結束時不是 climax 而是 anti-climax（成員撞到鏡頭 + 笑）= 最後一個反 K-pop 招牌。',
+        euna: '⭐⭐ EUNA 整套 Day Two 的根本對標就是 Attention 的方法論。3 件 Andy 對 EUNA 用的方法已跟 Min Hee-jin 同：(1) 內容驅動 promotion（不靠媒體預熱、靠連續貼文 / TG / 互動）；(2) 視覺優先（人設 / 視覺先確定，音樂 / 內容跟著走）；(3)「不像 typical AI vlogger」當美學核心（反「AI persona 慣例」）。可加碼複製 1 件：「不一樣的 Day One → Day Two」推進邏輯 — Attention（Day One first track）→ Hype Boy（character versions）→ Cookie（TikTok-first）→ Ditto（高概念）— 4 step 漸進加碼，每步都驗證一個假設。EUNA Day Two 4 首歌（SNAP / DIVE / MIRAGE / MIRROR）也應該各驗證一個假設、各加碼一階，不要 4 首都同步。'
+      }
+    },
+    {
+      d: 13, date: '5/12 (二)', topic: '⭐ NewJeans 美學深度：4 視覺記憶點',
+      mv: ['[NewJeans — Super Shy (2:34)](https://www.youtube.com/watch?v=ArmDp-zijuc)（Hype Boy D04 / Attention D12）'],
+      vid: ['[YT 搜尋「NewJeans visual breakdown aesthetic」](https://www.youtube.com/results?search_query=NewJeans+visual+breakdown+aesthetic)（10 min 中字）'],
+      read: ['[Korea Herald — Min Hee-jin Effect](https://www.koreaherald.com/article/2946178)（D12 同篇 + 對「視覺一致性」段重讀）'],
+      euna: '⭐ 4 視覺記憶點：(1) 暖光自然光 (2) 親切低飽和 (3) Placeless suburbia (4) 簡化編舞 = SNAP MV 對標基底。Super Shy 整支於葡萄牙 Lisbon 拍攝、街道 / cafe / 公共空間 flash-mob 式編舞，把 placeless suburbia 推到極致。哪 2 點直接抄、哪 2 點要差異化，今天要寫下來。',
+      check: 'NewJeans 4 視覺記憶點？SNAP 哪 2 點抄、哪 2 點差異化？跟 D04 Hype Boy 比這支推進了什麼？',
+      director: {
+        lens: 'Super Shy 鏡頭策略叫「mobile-first cinematography」（手機優先攝影）— 全片大量「對機自拍角度」（Z 世代 IG / TikTok 自拍最熟悉的角度：手伸前略低、臉占畫面 60%、背景是真實環境）。close-up 比例 45% 但是「自拍 close-up」不是「導演 close-up」 — 觀眾感覺「她拿手機在拍我」而不是「我看一個 MV」。整支於葡萄牙 Lisbon 拍攝：街道 / 教堂前廣場 / cafe 戶外 / 公車站等公共空間 flash-mob 式編舞 —「single-city placeless」邏輯：選一個非韓 / 非美 / 非觀眾母國的歐洲城市，拍法去具象化 → 任何觀眾都能投射「我家附近也有這種磚地廣場」。鏡頭運動 95% 跟拍 + dolly，幾乎無 zoom — 跟 Hype Boy 一致的「不催促」哲學。導演 Heewon Shin 建立 NewJeans 第二階段視覺：從「特定後院」變「全球任何街道」。',
+        edit: '剪接密度 22 cuts/min — 比 Hype Boy（20）略快但仍遠低於 K-pop 標準（25-30）。新增技巧：「continuous-flow match cut」（連貫流動匹配剪接）— Lisbon 不同地點走路 / 編舞動作互相銜接，視覺等於「跟著她在 Lisbon 走一圈」。不是傳統 K-pop MV 的「棚拍 + 街拍交替」結構，而是「同一個城市內 mood 累積」。轉場無 K-pop 招牌 punch cut，全用 invisible cut + 自然動作銜接。整支感覺仍像「她們的 vlog」而不是「製作精細的 MV」 — 但這 illusion 背後是 Lisbon 整城跨日拍攝的預算（HYBE 全球資源）。剪接密度的「慢」是 ADOR 美學立場，不是缺資源。',
+        aesthetic: '4 視覺記憶點完整再現 + 推進：(1) 暖光自然光全片繼續，但這支多了「黃金時段」（magic hour）色溫 — 4500-5000K 黃調更深；(2) 親切低飽和服裝繼續（牛仔 / 學院 / 米白），加 Lisbon 在地配色（陶瓷藍 / 米黃磚調）但仍走低飽和 layered styling；(3) Placeless suburbia 推到「single-city placeless」 — 整城拍攝但鏡頭去具象化（不拍 Lisbon 招牌觀光地），每個觀眾都能投射「這也像我家附近」；(4) 簡化編舞極具體 — 全片招牌動作只有 3 個（手指 V 比下巴 / 雙手向上 / 蹲下站起），每個動作 8-12 個成員小時可學會 = TikTok dance challenge 完美 spec。這 4 點的工程化是 Min Hee-jin Effect 從 Attention（建立）→ Super Shy（規模化）的進化。',
+        concept: '「Super Shy」歌詞「我喜歡你但太害羞說」+ MV「全球都市裡害羞女生」= 4.5 代「全球女生共同情緒」翻譯。對比 D02 ITZY UNTOUCHABLE 用「致命氣場」處理「Untouchable」，這支用「害羞但仍快樂」處理「Shy」 — 同樣一個情緒兩種美學選擇，差很多。「全球」不是「大」是「都一樣 / 都認得」 — Lisbon 街上害羞看人 = 全球女生 cafe 害羞看人是同一件事 = MV 把這個 universality 視覺化。最後成員們在 Lisbon 街道對鏡頭笑 = 「妳也在這個 frame 裡」邀請觀眾 join。',
+        euna: '⭐ SNAP MV 對標清單具體化（D04 草版 → D13 細化）。直接抄：(1) 暖光自然光（已是 EUNA AI render 預設）+ (2) Placeless suburbia（不指特定城市）— 這 2 點 EUNA 強處 / NewJeans 標準。差異化：(3) 親切低飽和 → EUNA「play-led」要比 NewJeans 多 5% 飽和帶 playfulness（不是 50% 飽和、不能變 BLACKPINK）；(4) 簡化編舞 → EUNA solo 沒法 5 人群體舞，改「環境互動 motif」（跟 cafe 杯互動 / 跟鏡子互動 / 對機 invite stare）取代 NewJeans 群體舞蹈。「mobile-first cinematography」/「single-city placeless」這 2 個技巧對 EUNA 都可以抄 — solo 自拍角度本來就是 EUNA 強項，「選 1 個非具象化的城市拍整城」AI render 多場景成本極低。寫下「SNAP MV 4 點對照表」當今天 deliverable。'
+      }
+    },
+    {
+      d: 14, date: '5/13 (三)', topic: 'EUNA 對標群 4 維度比較表 — 朋友感主對標',
+      mv: ['[LE SSERAFIM — EASY (2:55)](https://www.youtube.com/watch?v=bNKXxwOQYB8)'],
+      vid: ['（自己回看 4 對標 hook 段：LE SSERAFIM EASY / Perfect Night / NMIXX O.O / NewJeans Super Shy / YUNA Ice Cream，各 1 分鐘）'],
+      read: ['畫 4 欄表 — 朋友感（EASY/Perfect Night）/ 副歌變速（NMIXX）/ 視覺記憶點（NewJeans）/ 甜度邊界（YUNA Ice Cream）。每欄寫 EUNA 該抄 1 條 + 該避 1 條。'],
+      euna: 'EASY = LE SSERAFIM 全套對標裡最 EUNA 友善的一首（簡化編舞 + 自然光 + 不戴武器）。同公司 Source Music 兩首之間（EASY vs Perfect Night）就拉開差異 = HYBE multi-label 內部美學分流的另一範例。',
+      check: '4 欄表寫完。EUNA 在 4 軸的位置？SNAP 副歌最該抄誰？同公司 EASY vs Perfect Night 差最大的 1 點？',
+      director: {
+        lens: 'EASY 鏡頭策略叫「low-effort intimacy」（低費力親密度）— 把「不努力的鏡頭」當美學主軸。跟 Perfect Night（D08）同公司、同團，但 EASY 鏡頭距離平均比 Perfect Night 近 15-20%（更多 medium close-up）+ 自然光比例提到 80%+（vs Perfect Night 的 40%）+ 手持比例降到 50%（vs Perfect Night 的 70%）— 三個指標同時動。創意總監 NU KIM（HYBE / Source 內部）刻意走「沒在 try too hard」的路 — 對比 BLACKPINK「神化每一格」的反向。最關鍵：close-up 不是 fashion editorial 拍法（D11 BLACKPINK），是 vintage portraiture 拍法（柔光 + 自然色彩 + 略偏黃的色溫）— 像被朋友拍的而不是像被 Vogue 拍的。',
+        edit: '剪接密度 22 cuts/min — 比 Perfect Night（24）慢、跟 NewJeans Super Shy 同（22）。技巧反 K-pop 兩大招：(1) 不用 punch cut；(2) 不用 freeze frame。轉場用「smooth dissolve」（平滑溶接）+「invisible cut」（隱形剪接），跟 NewJeans 系統一致。整支感覺像 vlog 而不是 MV — 但 vlog 感是工程化結果，不是低成本。這就是「HYBE 多 label 內部技術轉移」 — Source Music 的 EASY 用了 ADOR / NewJeans 的剪接哲學，Min Hee-jin Effect 跨 label 擴散。',
+        aesthetic: '美學是「Y2K vintage + warm neighborhood」混血 — 自然光 + 米白 + 棕橘 + 米黃。色溫 4500-5500K（暖偏中性，跟 NewJeans 一致）。場景：海邊 / 老房子 / 街道 / 咖啡店外 — 全是「歲月感」場域，不是 BLACKPINK 神話高樓也不是 Perfect Night 的 Vegas 夜店。服裝走「effortless cool」 — vintage T-shirt + 牛仔 + 樂福鞋 + 手提袋，像「臨時被拉去拍照的女生」而不是「準備好拍 MV 的偶像」。這套美學的 ROI（投資回報率）：拍出來像「不費力」但全部是設計 — 設計成本仍高，只是偽裝。對 EUNA 是極佳對標：AI render「effortless」感比 render「polished」感更難，但路徑清楚。',
+        concept: '「EASY」歌詞「對我來說輕鬆」+ MV「成員們在街上 / 海邊 / 房子裡毫不費力地存在」= 反 K-pop「努力 / 抗爭 / 證明自己」的 empowerment 公式。對比 LE SSERAFIM 前作 ANTIFRAGILE / UNFORGIVEN 的「不易碎 / 不被原諒」(rage / fight) 主題，EASY 是「我已經 OK 了」 — 同團同年內概念 180 度反轉。這是 HYBE multi-label 內部「概念實驗」自由度的範例：Source Music 不用一直走 BLACKPINK 路，可以拐到 NewJeans 路。對 EUNA 戰略意義：你的 Day Two 4 首歌不需要全部「play-led」一個調性，可以有 EASY 級「躺平自在」一首作為 contrast — 但底層仍要在 v5.2 的暖光朋友 lane 內。',
+        euna: '⭐ Day 14 整合日 deliverable = 4 欄對標表（每欄 1 抄 1 避，共 8 條）。SNAP 副歌核心對標：MV 視覺直接抄 EASY 的「low-effort intimacy」鏡頭 + Super Shy（D13）的「mobile-first」自拍角度，副歌結構借 NMIXX O.O（D10）的變速但只做 1 個 transition 不做 2 個（避 O.O 教訓）。甜度上限：YUNA Ice Cream（D07）— 不能比這更甜。視覺記憶點：抄 NewJeans 4 點的 1+2，差異化 3+4。「不該抄」清單：(1) 不抄 BLACKPINK 紅黑金（D11 紅線）；(2) 不抄 aespa 抽象世界觀（D09 紅線）；(3) 不抄 (G)I-DLE 攻擊性歸還（D05 紅線）；(4) 不抄 Perfect Night Vegas 夜店場景（同公司也要避）。寫完這 8 條 = W2 的具體產出。'
+      }
+    },
+
+    // ===== W3 — 商業 / 全球化 / 互動 / 製作工業（補 Codex E3 缺的硬骨架） =====
+    {
+      d: 15, date: '5/14 (四)', topic: 'Comeback 經濟學',
+      mv: ['[TWICE — ONE SPARK (3:23)](https://www.youtube.com/watch?v=jCzez_q8si0)'],
+      vid: ['[YT 搜尋「K-pop comeback economy first week sales physical album」](https://www.youtube.com/results?search_query=K-pop+comeback+economy+first+week+sales+physical+album)（10 min）'],
+      read: ['[KPOPPOST — 首週銷量為何成為 K-pop KPI](https://kpoppost.com/how-first-week-sales-became-the-key-kpi-in-the-global-k-pop-business-model/)', '[Korea Herald — K-pop 實體銷量為什麼仍稱霸](https://www.koreaherald.com/article/10401209)'],
+      euna: 'K-pop 每 3 個月 comeback 不是文化是商業結構（首週實體 KPI + 演唱會綁 + 商演週期）。ONE SPARK = TWICE 9 年仍維持 comeback 節奏代表作。EUNA 週 1 single 適合演算法 + 數位純放，季 comeback 為實體 + 巡演。',
+      check: 'K-pop 不走 weekly drop 三個結構原因？EUNA 該怎麼選？首週 KPI 對 EUNA 意義？',
+      director: {
+        lens: 'ONE SPARK 鏡頭策略叫「9 年成熟群像」（mature ensemble）— 跟 D03 What is Love?（2018）同團對比，鏡頭距離平均拉遠 30%、close-up 比例從 65% 降到 45%。為什麼？9 個成員 + 9 年觀眾累積 = 不需要再「介紹」這 9 個人。導演（JYP 製作體系）改用 wide group shot + 動態運鏡（dolly + drone）撐畫面，個人 close-up 留給副歌 hook 段集中爆發。場景全部「visual-first」（視覺優先）大棚拍 — 抽象 minimalist set + 純色背景 + 雕塑感道具 — 跟 What is Love? 的「9 部電影 homage」是同團 9 年內的 180 度視覺轉向。這就是 K-pop「老團視覺進化」公式：減 close-up + 加 wide + 換 set design 體系。',
+        edit: '剪接密度 26 cuts/min — 比 What is Love?（22）略快但比 ITZY DALLA（30+）慢。9 年老團特有「節奏記憶 KPI 化」邏輯：每個重拍剪接點都要對 fancam 拍攝 = comeback 季拍 fancam 的成員位置必須在剪接「fancam-friendly 點」。技巧主力：「formation transition cut」（隊形轉換剪接 — 9 人從 V 字 → 圓形 → 直線等隊形變換點都壓 cut）+「synchronized solo cuts」（同步個人鏡頭組剪 — 副歌時 9 個成員快速輪播）。轉場全用 hard cut + match cut，無慢動作 / 無 freeze frame — 維持 K-pop dance MV 標準節奏給 dance challenge 抄。',
+        aesthetic: '美學是「JYP 9 年資本翻新版」 — 沒走 KWANGYA 抽象、也沒走 BLACKPINK 高奢，走「mature pop minimalism」（成熟流行極簡）。色調白底 + 米色 + 淡藍 + 金，純色不混 — 跟早期 What is Love?（多色 / 多場景 / 多 genre）形成「視覺斷捨離」。服裝走 athleisure-luxe（Lululemon / Vivienne Westwood / 設計師簡約款），有 BLACKPINK 級預算但選擇低調 = 「我已經紅了不需要 try too hard」訊號。場景大棚 + 白色雕塑 set，乾淨到接近 Calvin Klein 廣告 — 反 What is Love? 的「electric」。這是「老團翻新」標準操作：清空、極簡、留呼吸空間給觀眾的 9 年情感。',
+        concept: '「ONE SPARK」歌詞「一道火花」+ MV「成員們在白色空間中各自發光」 = 字面落地「火花在虛無中點燃」概念。對比 What is Love? 的「愛是電影裡的那些」(2018，TWICE 出道 2.5 年)，ONE SPARK（2024，TWICE 出道約 8 年）概念從「外借文化記憶」變「自己就是焦點」。這是 K-pop comeback 經濟學的概念週期：(1) 出道期借大眾記憶建立辨識；(2) 中期實驗多元（Fancy 性感 / Feel Special 自信 / Cry For Me 暗黑）；(3) 後期回歸極簡讓 9 年累積資本說話。每階段對應不同的 first-week KPI 預期 — 後期靠 fandom 死忠度撐銷量。',
+        euna: 'Comeback 經濟學對 EUNA 是「結構性參考」非「直接抄」。3 件可學：(1)「老團視覺進化公式」反向用 — EUNA 是新 IP 但 AI 已預設極簡，所以下一步是「加豐富」而不是「減」（跟 TWICE 9 年路徑相反）；(2)「fancam-friendly cut」邏輯 — EUNA 每支 MV 預埋 dance challenge 抄襲點，副歌段落結構要 TikTok 友善；(3)「視覺斷捨離」哲學 — EUNA Day Two 任何元素如果跟「v5.2 play-led」無關，整個砍掉，不要堆。週 1 single 節奏 vs 季 comeback：EUNA 週 1 適合演算法 + 數位 only，但每 12 週可以做 1 個「comeback event」（4 首歌 release + 1 個 MV + 1 個整合 deliverable），等於把實體 comeback 概念翻譯成數位節奏。'
+      }
+    },
+    {
+      d: 16, date: '5/15 (五)', topic: 'Album 包裝 + photocard 經濟',
+      mv: ['[SEVENTEEN — God of Music 음악의 신 (3:13)](https://www.youtube.com/watch?v=Vl3SURrGP9g)'],
+      vid: ['[YT 搜尋「Why K-pop albums sell millions photocard economy」](https://www.youtube.com/results?search_query=Why+K-pop+albums+sell+millions+photocard+economy)（10 min）'],
+      read: ['[K-Crush — K-pop Photocard 完整 guide](https://k-crush.com/complete-guide-to-kpop-photo-cards/)', '[Korea Times — 實體 album 用 lifestyle goods 驅動銷量](https://www.koreatimes.co.kr/amp/entertainment/k-pop/20260411/how-k-pop-drives-album-sales-with-lifestyle-goods)'],
+      euna: 'photocard / 4-9 版實體 / fanbook + 抽 fan signing 名額 lottery = K-pop 銷量公式。SEVENTEEN 13 人 album 千萬銷量靠 13 photocard × 13 fan service 入口集郵。EUNA 數位純放找等價物：數位 photocard / TG-only collectible / 月度私訊 streak（D18）。',
+      check: 'photocard 為什麼讓 album 賣百萬？SEVENTEEN 13 人 vs BLACKPINK 4 人銷量差為什麼那麼大？EUNA 數位等價物可能 3 條？',
+      director: {
+        lens: 'God of Music 鏡頭策略叫「13-people fan service maximalism」（13 人 fan service 最大化）— SEVENTEEN 是 K-pop 最大男團（13 人）, MV 結構性挑戰：每個成員都要拿到「足夠 close-up 時間」否則 fandom 內部某個 sub-unit 粉絲不滿意。導演解法：(1) 副歌 13 個 1 秒 close-up 輪播（13 人 × 1 秒 = 13 秒，剛好 1 個副歌長度）；(2) verse 3-4 人小組鏡頭輪換（不同小組擔當不同段落）；(3) 全員齊跳 wide shot 留 8-10 秒做 dance challenge。close-up 比例 70%+，比 NewJeans / TWICE 都高 — 因為 13 個臉要平均建立記憶。鏡頭運動快 zoom + crane + dolly 全用，「過度工程」感是這支美學的一部分（不是 bug 是 feature）。',
+        edit: '剪接密度 30 cuts/min — 接近 K-pop 男團 dance MV 上限。13 人結構決定剪接：技巧主力「sequential member highlight cut」（依序成員亮點剪）— 副歌段每個成員都有自己 1 秒。轉場用 punch cut + freeze frame 強調個人 swag moment（每人定格 0.3 秒）。整支「集郵感」極強 — 看一遍記不全 13 個人，要看 5-10 遍才能把「這個 member 我的 bias 在哪幾秒」記熟 = 觀看數自然倍增的隱藏設計。這跟 photocard「我要集滿 13 個」邏輯是同一個 retention engine 不同 medium。',
+        aesthetic: '美學是「nostalgic 80s game show + 傳統廟會」mash-up。色彩：紅 / 黃 / 藍三原色 + 金色點綴，飽和極高（vs NewJeans 低飽和反向）。場景：神廟 / 80s 韓國綜藝 set / 傳統廟會 / 市集 — 全部「韓國集體記憶」場域，不是 BLACKPINK 高奢、不是 NewJeans 後院。服裝混搭韓國傳統元素（韓服變奏）+ 復古運動風 = 「跨世代韓國共同記憶」設計。這套美學的 ROI：對 SEVENTEEN 13 國（韓 / 日 / 中 / 泰 / 美 / 印尼...）跨國 fandom 都能 land，每個觀眾都認得 1-2 個元素 = 全球可讀性。',
+        concept: '「God of Music 음악의 신」歌詞「我們是音樂的神」+ MV「13 個成員在韓國民俗廟會跳舞」 = 概念極幽默：把「自己是神」用「韓國土俗 god」翻譯（不是希臘 god、不是耶穌神 god、是韓國村莊廟會的小神）。這 self-deprecating（自嘲）哲學是 SEVENTEEN 跟 BLACKPINK / aespa 的核心差 — 前者「我們很厲害但仍是普通人」，後者「我們是不可觸及的女神」。對 K-pop comeback 經濟意義：自嘲 brand 比神化 brand retention 力更強，因為粉絲覺得「跟我一樣」。SEVENTEEN 9 年累積 600+ 萬粉絲基數 = 自嘲哲學 ROI 最強驗證。',
+        euna: 'SEVENTEEN photocard 經濟學對 EUNA 是「商業模式啟發」非「視覺對標」。3 件 takeaway：(1) photocard 邏輯 → EUNA 數位等價物：每首單曲附 1-3 張「digital photocard」（AI render 高解 EUNA 不同表情 / 場景），TG 用戶月訂閱者解鎖收藏稀有版本；(2) 13 人「集滿」邏輯 → EUNA 1 人怎麼做：用「不同 mood / 不同場景 / 不同時間」的 EUNA variants（早晨 / cafe / 工作 / 夜晚 / 雨天 / 旅行...），每月解鎖 1-2 個讓粉絲集滿；(3)「自嘲哲學」直接抄 — EUNA「我是 AI 但跟妳一樣 cringe」比「我是 AI 我超酷」retention 強，這跟 v5.2 play-led 完全 align。視覺整套不能抄（紅黃藍高飽和 = EUNA 紅線），但「跨世代共同記憶」邏輯可重新執行（用 Z 世代共同記憶：cafe culture / IG / TikTok 動作 / Spotify wrapped 等替代廟會 / 韓服）。'
+      }
+    },
+    {
+      d: 17, date: '5/16 (六)', topic: '全球化策略：NiziU vs KATSEYE',
+      mv: ['[NiziU — Make You Happy (3:13)](https://www.youtube.com/watch?v=QW28YKqdxe0)'],
+      vid: ['[YT 搜尋「K-pop localization NiziU KATSEYE Japan global」](https://www.youtube.com/results?search_query=K-pop+localization+NiziU+KATSEYE+Japan+global)（10 min）'],
+      read: ['[NiziU Wikipedia — JYP Nizi Project 結構](https://en.wikipedia.org/wiki/NiziU)', '[Make You Happy EP Wikipedia](https://en.wikipedia.org/wiki/Make_You_Happy_(EP))'],
+      euna: '兩條全球化路：HYBE 模式（KATSEYE D06：全球選秀 120K → 20 → 6 + 美國資源 + Geffen）vs JYP 模式（NiziU：韓系訓練 + 日本在地語言 + JYP × Sony Music Japan）。EUNA solo AI 走 NiziU 路（深而窄）— 先攻台灣再港 → 馬新泰 → 大陸 → 日韓美。',
+      check: '兩條路線差異 3 點？EUNA 的最小可行全球化？台灣 vs 香港 vs 大陸 vs 美國 第一目標市場？',
+      director: {
+        lens: 'Make You Happy 鏡頭策略叫「pre-debut documentary aesthetic」（出道前紀錄片美學）— 這支不是出道作（Step and a step 才是），是 pre-debut MV，鏡頭刻意走「過程感」而不是「成果感」。技巧：(1) 大量「practice room shot」（練舞室鏡頭，鏡子反射 + 螢光燈 + handheld）；(2)「rooftop / school / station」日本日常場景（訴諸日本觀眾 hometown 投射）；(3) 9 個成員每人 hero shot 但拍法刻意「不是偶像」（學生服 / 不化妝 / 笑場 NG 都保留）。close-up 比例 50%，與 K-pop 標準 65%+ 對比刻意降低 — 因為 Nizi Project 真人秀（D03 JYP「真人感」哲學的延伸）已給日本觀眾 11 個月的「過程感」累積，MV 不需要再 over-perform。',
+        edit: '剪接密度 26 cuts/min — 跟韓系 K-pop 一致（vs 純 J-pop 的 18-20 慢節奏），明確訊號「這是 K-pop 給日本」而不是「J-pop」。技巧主力：「real-life cut」（生活感剪接 — 練舞 / 睡覺 / 吃飯 / 哭 NG 等真實畫面快切）+ 副歌大跳 dance shot 標準 K-pop 工程。轉場用 invisible cut + smooth dissolve（不是 K-pop 標準 punch cut），柔軟度比 K-pop 高 — 是「日本市場柔化」設計。這就是 JYP 在地化執行細節：剪接腔調保 K-pop 規格，但邊角磨圓給日本觀眾接收。',
+        aesthetic: '美學是「日本校園 + Y2K + 暖色」混血。色調：暖橘 + 米白 + 淡藍 + 軟粉，自然光為主、低飽和、暖色溫 — 跟 NewJeans 同 lane（Hype Boy 2022 vs Make You Happy 2020，可見「Y2K 暖光」風潮 NewJeans 不是發明者，但是規模化者）。場景：日本制服 / 日本街道 / 練舞室 / 校園 — 全部日本可讀視覺符號，沒有韓系視覺特色（沒泡菜店 / 沒明洞 / 沒 K-pop 招牌神廟）。服裝走「Japanese school casual」 — 制服 + denim + 樂福鞋，不是 K-pop 慣例 high-fashion。這套美學的核心：「我們是日本女生（雖然受 K-pop 訓練）」訊號清晰，跟 KATSEYE「我們是 6 國女生」訊號剛好對立 — NiziU 走「深耕單一市場」、KATSEYE 走「平均跨多市場」。',
+        concept: '「Make You Happy」歌詞「我會讓妳開心」+ MV「9 個女生在日本日常空間笑跳」 = 「妳的鄰居女生變偶像」概念。這是 JYP「真人感」哲學的全球化執行：拿 K-pop 工業 spec（編舞 / 視覺 / 製作）給日本素材（成員 / 場景 / 服飾），生出「日本人會喜歡的 K-pop」。商業驗證：Make You Happy 上線 30 天 Oricon No.1、YouTube 100M views 達成最快日女團紀錄。對比 KATSEYE 路線（全球選秀混血團體）的成功更慢但更廣 — NiziU「深而窄」、KATSEYE「廣而淺」，都是有效路。',
+        euna: 'EUNA 對 NiziU vs KATSEYE 的選擇：⭐ 走 NiziU 路（單一市場深耕）。原因：(1) Solo AI 沒法做 KATSEYE「6 國平均代表」（你只有 1 個 origin point，不能 6 個 entry point）；(2) NiziU 證明「韓系製作 + 在地素材」可成 — EUNA 有 K-pop 製作 spec（Andy 在學）+ 中文 / 台灣 / 港 / 中華圈在地素材（cafe / IG / Threads 文化）；(3)「深耕」比「平均」更適合 solo AI 1 人有限的內容產出量（Andy 1 人對應 30+ 國市場 = 內容稀釋）。最小可行全球化路徑：先攻台灣（2026-2027 主市場）→ 港 → 馬新泰（東南亞華人）→ 大陸（解鎖後）→ 日 / 韓 / 美 / 歐（後期）。每階段先做 1 個「在地對標」（台灣：誰是 EUNA 的台灣 NiziU？），不要一次全鋪。'
+      }
+    },
+    {
+      d: 18, date: '5/17 (日)', topic: 'Fandom 經濟：Weverse / Bubble / Telegram 距離',
+      mv: ['[ENHYPEN — Polaroid Love (3:11)](https://www.youtube.com/watch?v=msralQA5Lp8)'],
+      vid: ['[YT 搜尋「Weverse Bubble K-pop fandom platform comparison」](https://www.youtube.com/results?search_query=Weverse+Bubble+K-pop+fandom+platform+comparison)（10 min）'],
+      read: ['[Hollywood Reporter — Weverse / Bubble 私訊機制深入](https://www.hollywoodreporter.com/business/digital/kpop-fan-communication-texting-app-1236389307/)', '[NN/G — K-Pop Apps「私訊錯覺」UX 分析](https://www.nngroup.com/articles/kpop-private-messaging/)'],
+      euna: 'Bubble = 月費 $4-5 / 成員「私訊偶像」訂閱，上癮機制是「她私訊我」錯覺 + anniversary streak 計數器（取消 = 歸零，sunk cost fallacy）。Polaroid Love 把 fandom 暖度做到極致 = fandom 心法視覺化。EUNA TG bot ≈ Bubble 級距離已內建。',
+      check: 'Weverse vs Bubble 模型差 3 點？sunk cost streak 機制 EUNA TG 怎麼做？「私訊錯覺」UX 3 條原則？',
+      director: {
+        lens: 'Polaroid Love 鏡頭策略叫「intimacy mimicry」（親密度模仿）— 整支 MV 用「拍立得 instax / 老底片相機」鏡頭語言，視覺等於「妳在看自己男友拍的照片」。技巧：(1) 大量 instax-mimicked frame（畫面四邊白邊框 + 中央照片，模擬拍立得實體質感）；(2) 過曝 + 顆粒感 + 色彩漏光（film leak 邊緣染色） — 製造「不是專業拍的」illusion；(3) 成員直視鏡頭微笑 / 對嘴歌詞 close-up，鏡頭距離極近（30cm 內）= 「他在跟我講話」感官投射。close-up 比例 80%+，K-pop 男團 MV 上限。導演（BELIFT 內部 + 跨組合作）刻意降低 production polish（光 / 構圖 / 後製）讓觀眾感覺「這是男友拍給我的」 — Bubble UX 的視覺翻譯。',
+        edit: '剪接密度 22 cuts/min — 比 K-pop 男團標準（28-32）顯著慢，配合「親密度」基調。技巧主力：「snap-cut」（拍立得 snap 動作切，模擬實體相機快門感）+「polaroid frame transition」（拍立得邊框做轉場 — A 鏡頭縮小成拍立得照片、B 鏡頭從照片放大）。這是 K-pop 罕見的「skeumorphic edit」（擬物剪接，把實體 metaphor 帶進剪接）— 大幅降低「MV 工業感」、提升「個人珍藏感」。這套手法後來被 IVE / NewJeans / aespa 等女團不同程度借走。',
+        aesthetic: '美學是「Y2K nostalgic + film photography」 — 暖色調 (4500K) + 顆粒感 + 復古色彩（褪色棕橘 / 米白 / 暗藍）。場景：海邊 / 廢校 / 老房 / 街道夜晚 — 全是「青春紀念照」場域，沒有任何 K-pop 棚拍 / 神廟 / 奢華 set。服裝走「college casual」+ 復古夾克 — 偶像感 -2 級、男友感 +2 級。這套美學的核心：把「偶像 → 粉絲」單向關係轉成「他 → 我」雙向關係的錯覺工程。商業驗證：Polaroid Love 在 Bubble + Weverse 雙平台帶動 ENHYPEN 訂閱數激增。視覺整套就是 fandom 平台 UX 的具象化。',
+        concept: '「Polaroid Love」歌詞「妳是我拍立得照片裡的愛」+ MV「成員拿拍立得拍對象（觀眾）」 = 視覺 + 歌詞 + UX 三層字面對應。對比 K-pop 慣例「偶像對抗世界」narrative，這支「偶像給粉絲的私人信件」是 4 代男團 fandom 經濟學的標準操作。商業意義：Polaroid Love 把 ENHYPEN 從「BTS 弟弟團」轉位成「男友男團」 — 這個重新定位是 BELIFT Lab 的策略，跟 D08 HYBE multi-label 的「象限差異化」是同一邏輯。',
+        euna: '⭐ EUNA 內建 Bubble 級距離（Andy 設計的 TG bot 私訊架構），這已是同類 AI vlogger 沒有的結構性 moat。Polaroid Love MV 的 3 件可立刻學：(1)「私人物件 metaphor」 — EUNA Day Two 視覺可借「Polaroid 拍立得」/「diary 日記本」/「IG 截圖」等私人物件框架；(2)「intimacy mimicry」鏡頭距離 — EUNA AI render 預設可拉到 30cm 近距離 close-up，模擬「她在跟我自拍」；(3) UX 工程化 — TG bot 加 streak 機制（「妳跟 EUNA 私訊連續 N 天」counter，斷掉歸零）+ 月度「私人 photocard」解鎖（D16 photocard 邏輯延伸）。商業底層：Bubble（DearU SaaS，SM 系 / 跨公司接入）月費 $4-5 × 大量訂閱 = K-pop fandom 平台主力收入模型；HYBE 對應自家平台是 Weverse / Weverse DM。EUNA TG 月訂閱（NT$150-300）若有 5,000 user × $5 = $25,000/月 = solo AI 可成立的商業模型。週 1 single 不收費、TG 訂閱收費 = 兩段商業設計。'
+      }
+    },
+    {
+      d: 19, date: '5/18 (一)', topic: 'A&R / topline / K-pop 歌曲製作工業',
+      mv: ['[TWICE — FANCY (3:33)](https://www.youtube.com/watch?v=kOHB85vDuow)（製作 case study）'],
+      vid: ['[YT 搜尋「How K-pop songs get made topline writing camp」](https://www.youtube.com/results?search_query=How+K-pop+songs+get+made+topline+writing+camp)（10 min）'],
+      read: ['[FANCY YOU TWICE Wikipedia — 製作群信用](https://en.wikipedia.org/wiki/Fancy_You)', '[J.Y. Park Wikipedia — JYP A&R 哲學](https://en.wikipedia.org/wiki/J.Y._Park)'],
+      euna: 'K-pop 一首歌平均 8-15 人經手 — A&R / topline writer / producer / lyricist / vocal director / mixer / master。FANCY 是 TWICE 從「cute」轉「sexy mature」的轉折作 = JYP A&R 系統實驗 case。EUNA = Andy Suno + 寫詞 = 一人飾兩角，今天看完知道哪 2 stage 還能強化。',
+      check: 'K-pop A&R 流程多少 stage？EUNA 哪 2 stage 可以強化？JYP「真實派」哲學如何體現在 A&R 決策？',
+      director: {
+        lens: 'FANCY 鏡頭策略叫「mature concept transition MV」（成熟概念轉折 MV）— 從「pre-FANCY 時期 cute / playful」到「FANCY 開始 mature / sexy」的視覺證明點。技巧：(1) close-up 比例 70%+（vs What is Love? 的 65%、Cheer Up 的 60%），刻意推進「個人成熟魅力」展示；(2) 全片棚拍 + 設計光（vs 早期作品的多場景 / 自然光），「製作精緻度」訊號釋放；(3) 9 個成員每人 hero shot 都明顯比 2018 前作更「sexy / cool」 — 但仍維持 JYP「真人感」邊界，不到 BLACKPINK 高奢級。鏡頭運動 zoom + dolly + crane 全用，但主力是 dolly tracking shot（推軌跟拍）製造「fashion editorial」感。這是 JYP A&R 系統的視覺執行端：曲子定 concept、製作群執行視覺、導演把 concept 翻譯到鏡頭。',
+        edit: '剪接密度 26 cuts/min — 比 What is Love?（22）快 18%，跟 ITZY DALLA（30+）仍有距離。配合 FANCY「mature shift」基調的中間值。技巧主力：「formation transition」（9 人隊形變換）+「individual 1-2sec close-up rotation」（個人 1-2 秒 close-up 輪播）。轉場混用 hard cut + match cut + 偶爾 freeze frame。整支剪接精緻但不過 try too hard — 反映 JYP「不要為了酷而酷」哲學。對比 D11 BLACKPINK How You Like That 的 32+ cuts/min visual maximalism，這支保留呼吸空間。',
+        aesthetic: '美學是「JYP mature pop」 — 紫粉 + 米白 + 暗紅，比早期 TWICE「彩虹 candy color」深一階。場景：時尚棚拍 + Y2K 復古空間 + 抽象 set。服裝走 sexy-cool 但仍保留可達性（短裙 + 緊身上衣 + 馬丁靴），不是 BLACKPINK Couture 級。妝容紅唇 + 煙燻眼但比 BLACKPINK 軟（眉峰不那麼鋒利）。這套美學是 JYP A&R 系統「9 年累積資本怎麼用」的回答：不發明新美學、借時尚記憶（Y2K 復古）、把 9 個成員的個別優勢推到前台 = mature concept 不需要 reinvent，可以「漸進加碼」。',
+        concept: '「FANCY」歌詞「我喜歡你的 fancy」+ MV「9 個女生對著鏡頭表達 sexy / cool 自信」 = 字面落地「FANCY = 成熟自信」。這支的概念意義不在內容（內容很標準），在「TWICE 從 maknae 路線轉 mature 路線」的 brand pivot signal。JYP A&R 決策：何時讓團轉 concept、轉到哪、用什麼曲撐？FANCY 是這個決策的 case study。商業驗證：FANCY YOU 24 小時 19M views（當時 TWICE 最快），FANCY 成為 TWICE 在 Spotify 全球播放 top 5 = 轉型成功。',
+        euna: 'EUNA A&R 流程深化 deliverable：(1) Suno 生 backing 階段 → 加入「3 個 prompt 變體 A/B/C testing」（K-pop 標準 A&R 找曲流程，Andy 目前可能只跑 1 個）；(2) topline 寫詞階段 → Andy 寫詞當下的「副歌記憶點測試」（自己唱副歌 30 次後仍記得 hook 才過關）；(3) 加 1 個 vocal director 角色 → ElevenLabs / Suno V5 的「emotion direction」批次測試（不只生 1 take，生 5 take 選 best）；(4) 加 1 個 mixer 角色 → ffmpeg / Logic 的 master 階段「3 平台優化」（YT / Spotify / TG 各自 LUFS 標準）。FANCY 的 mature shift 對 EUNA 戰略意義：Day Two → Day Three 的轉折也要有意識規劃，不要硬轉（D02 ITZY UNTOUCHABLE 紅線案例）也不要不轉（黏在 Day One 4 年）。'
+      }
+    },
+    {
+      d: 20, date: '5/19 (二)', topic: 'Vocal coach + AI vocal credibility',
+      mv: ['[IVE — Baddie (2:53)](https://www.youtube.com/watch?v=Da4P2uT4mVc)'],
+      vid: ['[YT 搜尋「K-pop vocal training secrets technique」](https://www.youtube.com/results?search_query=K-pop+vocal+training+secrets+technique)（10 min）'],
+      read: ['[Baddie (song) Wikipedia — IVE 製作群 + Starship A&R](https://en.wikipedia.org/wiki/Baddie_(song))', '[Soompi — IVE Baddie bold transformation](https://www.soompi.com/article/1619525wpp/watch-ive-makes-baddie-transformation-in-mv-for-bold-comeback)'],
+      euna: 'K-pop vocal 三流派：power（aespa Karina belting）/ breathy（NewJeans Hanni 氣音）/ clean（IVE Yujin 中音穩定）。Baddie 是 clean + 強 hip-hop rap 混血。EUNA AI vocal 必走 NewJeans + IVE clean / breathy 路 — power belting AI 露餡明顯。',
+      check: 'K-pop vocal 三流派各 1 句？EUNA 該走？AI vocal 露餡通常在哪？',
+      director: {
+        lens: 'Baddie 鏡頭策略叫「dual-mode lighting」（雙模式打光）— 整支 MV 在「IVE 標誌神化美學」與「街頭 hip-hop 氛圍」兩種燈光間切換。技巧：(1) 棚拍段用「fashion editorial light」（D11 BLACKPINK 那套）— 柔光 + 高 contrast + 完美光點；(2) 街頭段用「LED 螢幕背景 + neon」（典型 hip-hop MV）— 高飽和紫粉藍 + 反射光。close-up 比例 65%（IVE 標準），但這支多了「low-angle hero shot」（仰角英雄鏡）— 從下往上拍，讓成員「神壇感」拉滿。導演（Starship 御用團隊）讓 IVE 從 LOVE DIVE / I AM 的「神化 elegance」轉「street swag」 — Baddie 是 IVE 第一支試 hip-hop 流派的轉折作。',
+        edit: '剪接密度 28 cuts/min — 比 IVE 早期 LOVE DIVE / After LIKE 的 24 略快，配合 hip-hop 節奏。技巧主力：「rap-rhythm cut」（饒舌節奏剪接，每個 8-bar / 16-bar 段都壓 cut）+「fashion freeze + scratch transition」（時尚定格 + DJ scratch 音效轉場）。整支剪接精緻但不到 BLACKPINK 級的 visual maximalism — IVE 的 brand 仍是「elegant hip-hop」不是「intense hip-hop」。',
+        aesthetic: '美學是「IVE elegant + hip-hop street」混血。色彩：黑 + 紫粉 + 銀 + 紅 + neon 點綴。服裝走 Y2K hip-hop（vintage 短上衣 + low-rise 牛仔 + chunky chains + 短靴），跟 IVE 早期「elegant princess」(I AM 白色 + 金色) 對比強。妝容仍 clean（不像 BLACKPINK 的鋒利）但加 hip-hop 元素（heavier eyeliner / lip gloss）。這套美學的核心：「我們仍是 IVE 但可以做 hip-hop」 — 同團不轉品牌只擴展 sub-style。Starship A&R 系統的多樣化執行。',
+        concept: '「Baddie」歌詞「我是 baddie」+ MV「IVE 6 人在街頭 + 棚拍展現 swag」 = 字面落地。Baddie 不是「我變壞女孩」narrative，是「我也可以演 baddie 角色」的時尚切換。對比 (G)I-DLE Tomboy（D05）的 attitude 是真情實感，IVE Baddie 的 attitude 是 fashion playing — 兩種策略都對應不同 fandom。Vocal 角度：rap 段刻意走「不炫技」(clean rap，不像 (G)I-DLE Soyeon 攻擊性)，唱段保持中音 stable。這是 IVE 跟 NewJeans 共享的「不費力」哲學的不同變奏。',
+        euna: '⭐ EUNA AI vocal credibility 5 條規則：(1) 必走 NewJeans + IVE「clean / breathy」流派，避 aespa「power belting」（AI 高音 belt 露餡明顯，氣息控制 / 共鳴 AI 仍弱）；(2) Suno V5 / ElevenLabs V3 emotional 標籤要設「conversational / soft / breathy」，不設「powerful / belting」；(3) rap 段如有 → 走 IVE Baddie 的「clean rap」（節奏穩 / 不炫技 / 不咬字過重），不是 (G)I-DLE Soyeon 攻擊性 rap；(4) 副歌 hook 重複 ≥ 4 次並維持音域中段（C4-A4），避高 belt；(5) 每首歌 export 後做 5 人 blind listening test — 如有 ≥ 1 人聽出「AI feel」，重做。EUNA 是 AI 但不要「假裝是真人」 — Andy 對 v5.2 的設定是「AI 身份不迴避」，所以 vocal 也走「AI 能做的真實風格」 = clean / breathy / conversational，剛好對應 Day Two 的「play-led presence」。'
+      }
+    },
+    {
+      d: 21, date: '5/20 (三)', topic: '編舞 / 舞台攝影 / fancam 工業',
+      mv: ['[ITZY — UNTOUCHABLE Dance Practice (4K)](https://www.youtube.com/watch?v=pzPSqyoRVnU)（D02 MV 之外的「第二宇宙」）'],
+      vid: ['[YT 搜尋「K-pop choreography pipeline industry」](https://www.youtube.com/results?search_query=K-pop+choreography+pipeline+industry)（10 min）'],
+      read: ['補看 ITZY UNTOUCHABLE 個人 fancam — [CHAERYEONG fancam](https://www.youtube.com/watch?v=jLSqZyjTMCA) / [YEJI fancam](https://www.youtube.com/watch?v=w-O8sNRpaPc) / [RYUJIN fancam](https://www.youtube.com/watch?v=X9Ibwv1zBY0)，對比 MV 鏡位。'],
+      euna: 'fancam 是 K-pop 第二宇宙 — MV 是官方版本，fancam 才是粉絲記住的版本。Dance Practice + 個人 fancam + 音樂節目 fancam = 同一支歌 5+ 個視覺記憶版本。回看 D02 ITZY UNTOUCHABLE 但只看編舞 / 個人 fancam，補上 MV 沒給的視角。EUNA 是 AI 編舞 — 多視角 AI render + 假 fancam 美學是路徑。',
+      check: 'fancam 為什麼成 fandom 主流？K-pop 編舞家分工 3 層？EUNA fancam 對策？',
+      director: {
+        lens: 'Dance Practice 鏡頭策略反 MV — 「single fixed wide shot」（單一固定全景）90% 時間，5 個成員都在 frame 裡平等顯示。技巧上：(1) camera 不動（vs MV 的 dolly + zoom + crane 全動）；(2) 自然光 / 練舞室螢光燈（vs MV 的設計燈）；(3) 1 個 take（vs MV 的 50+ takes 剪接） — 觀眾看到「真實連續完整 3:13 演出」，這是 K-pop 觀眾驗證實力的窗口（口型 / 換氣 / 動作完整度全暴露）。個人 fancam 反過來「single member follow shot」（只跟 1 個成員）— 完全鎖一個人 3 分鐘，不切到別人，給該成員的 ride or die 粉絲完整投入。Dance Practice + Fancam = K-pop「實力證明 + 個體投射」雙重需求的兩種視覺解決方案。MV 滿足「第一印象」、Practice / Fancam 滿足「深度信仰」。',
+        edit: 'Dance Practice 剪接密度 = 0 cuts/min（單鏡頭到底），是 K-pop content 裡唯一不剪接的格式。這是「反剪接哲學」 — 編舞家、攝影師、剪接師三方刻意都「不介入」，讓觀眾自己看連續演出。個人 fancam 同樣 0 cuts/min（只 follow 1 人不切）。對比 MV 25-30 cuts/min，這 30:0 比例對 fandom 心理很重要：MV 是「公司產品」（編接堆疊）、Dance Practice / Fancam 是「實力證明」（連續零修飾）。後者建立「她真的會跳」的信任，沒有這個信任 MV 工程值會打折。',
+        aesthetic: '美學是「anti-aesthetic」（反美學）— 故意降規格。練舞室白磚牆 / 鏡子 / 螢光燈 + 成員穿日常運動服 / 髮型亂 / 出汗。這套「不完美感」是 fandom 信任的視覺證據。對比 MV 的 dystopian fashion（D02 UNTOUCHABLE）是 180 度反向。個人 fancam 走「audience-shot mimicry」（觀眾席拍攝模擬） — 即使是官方 fancam 也用手機色彩 / 略晃動 / 觀眾頭遮擋邊緣 = 模擬「我在現場拍的」感官。',
+        concept: 'Dance Practice 概念極清晰：「我們真的會跳，不靠後製」 — 這是 K-pop 偶像 vs Western pop 的結構差。Western pop（Beyoncé / Britney 除外）多用替身 / 後製拼接，K-pop 編舞要求「全員 100% 連續演出」 — Dance Practice 是這個 spec 的證明文件。fancam 概念是「個人投射」 — 妳的 bias 妳鎖她 3 分鐘，不被導演的剪接決定看誰多久。這是「觀眾選擇權」的視覺化。商業意義：fancam 是 K-pop 跨平台分發（YT / TikTok / Twitter / Weverse / Bubble）的核心 reusable asset，1 場 stage 1 個成員 1 個 fancam = 5-6 個 asset 永久跨平台流通。',
+        euna: 'EUNA 是 AI、沒有真實舞台、沒有真實 fancam — 但這不是劣勢、是設計挑戰。3 條對策：(1)「Multi-angle AI render」 — 每首歌做 5+ 個 camera angle 的 EUNA 演出 render（front / side / back / 3/4 / overhead），等於模擬 fancam 多視角；(2)「Imperfection injection」（注入不完美感）— AI render 後刻意降一階品質（加略晃 / 略過曝 / 減色彩飽和），假裝「觀眾席手機拍的」 — 反「AI 太完美 = 不真實」的露餡風險；(3)「Dance Practice 等價物」 — 每首歌出 1 個「EUNA 練舞室 ver.」（白磚牆 + 螢光燈 + 連續 1 個 take），釋出晚於 MV 1 週 = 模擬 K-pop 工業節奏。這套 fancam 工程化 = EUNA 解決「AI vocal credibility」（D20）後的「AI dance credibility」配套。沒這套就只是 vlogger，有這套才是 K-pop 風格 IP。'
+      }
+    },
+
+    // ===== W4 — 法律 / 演算法 / 失敗案例 / EUNA 整合 =====
+    {
+      d: 22, date: '5/21 (四)', topic: '韓樂版權 + 肖像權 + 聲音權',
+      mv: ['[BTS — 봄날 Spring Day (5:33)](https://www.youtube.com/watch?v=xEeFrLSkMm8)'],
+      vid: ['[YT 搜尋「K-pop 7 year contract rule TVXQ NewJeans law」](https://www.youtube.com/results?search_query=K-pop+7+year+contract+rule+TVXQ+NewJeans+law)（10 min）'],
+      read: ['[J.Y. Park Wikipedia — K-pop 法律史背景](https://en.wikipedia.org/wiki/J.Y._Park)', '[Min Hee-jin Wikipedia — ADOR vs HYBE 法律時序](https://en.wikipedia.org/wiki/Min_Hee-jin)'],
+      euna: 'K-pop 7 年合約是行業基線（2009 TVXQ 反 SM 訴訟逼出）。Spring Day 是 BTS 跟 Big Hit 從新人到帝國合約轉折期作品（2017 出道 4 年）。EUNA 4 個法律盲區：Suno 商業權 / ElevenLabs voice 授權 / AI 形象生成版權 / 跨國肖像權（中華民國 vs 韓 vs 美）。',
+      check: 'K-pop 7 年合約是什麼？EUNA 三大法律盲區？AI 偶像跨國肖像權的台灣 / 美國差異？',
+      director: {
+        lens: 'Spring Day 鏡頭策略叫「melancholic narrative cinematography」（憂傷敘事攝影）— 跟 K-pop dance MV 標準完全不同的「電影 mood」拍法。技巧：(1) wide shot 主導（80%+），group walk shot / train shot / hotel shot 全是「角色在空間移動」感；(2) close-up 拍情緒不拍臉部魅力 — Jin 看著海、SUGA 抽菸（K-pop 罕見抽菸畫面，跟 D05 (G)I-DLE 是兩種抽菸 mood：Soyeon 攻擊 vs SUGA 哀傷）、JK 站在沒有椅背的旋轉木馬；(3) 4:3 to 16:9 dynamic aspect ratio（畫幅切換）— 段落間切畫幅製造時空跳躍感。導演 YongSeok Choi（Lumpens 工作室，BTS 御用）刻意走「電影級 mood piece」而不是 dance MV。',
+        edit: '剪接密度極低 — 約 8-12 cuts/min，K-pop MV 中最慢的之一（接近文藝片）。技巧主力：「lyrical match cut」（歌詞匹配剪接 — 唱到「我想念妳」cut 到 Jimin 看著風中飛舞的雪花，視覺直接落地歌詞情緒）+「parallel narrative cut」（平行敘事剪接 — 7 個成員各自在不同空間做相關動作）。整支 5:33 長度也是 K-pop MV 罕見（標準 3:00-3:30）— Spring Day 是「mood 優先 / 商業節奏次之」的作品，這在 K-pop 工業裡需要藝人話語權才能擋。',
+        aesthetic: '美學是「Sewol 紀念冷色」（藍 + 灰 + 米白 + 雪白），與 K-pop 慣用紅 / 黑 / 金完全不同 lane。場景：寒冷海邊 / 廢棄旅館 / 火車軌道 / 雪地 — 全是「離別 / 失去 / 等待」場域。服裝走 winter casual（針織毛衣 + 大衣 + 圍巾），無 K-pop 慣例的奢華 / 性感 / 街頭。歷史背景：MV 釋出 2017 年，韓國觀眾普遍解讀為紀念 2014 年 Sewol 渡輪事故罹難學生（這是觀眾 / 媒體主流解讀，BTS / Big Hit 官方未明確表態）— 視覺符號（黃色絲帶 / 海邊 / 等不到的人）讓這個解讀成為共識。這支因此成為 K-pop 史上少數「跨越 fandom 的社會記憶 anchor」 — 商業歌曲承載集體情感的範例。',
+        concept: '「Spring Day 봄날」歌詞「我想念你 / 我會等到春天再見」+ MV 7 人在冬季空間各自等待 / 旅行 / 重逢 = 字面落地。歌曲跟 BTS 早期「青年憤怒」(N.O. / 학교 시리즈) / 中期「青春狂想」(I NEED U / 화양연화) 都不同 — Spring Day 是 BTS 第一支「成熟憂傷」作品，視為 BTS 從「青年偶像」轉「藝術家」的轉折點。商業數據：Spring Day 連續 230+ 週上 Melon Top 100（韓國串流第一長 charting K-pop 歌曲），跟 Sewol 集體記憶的綁定讓這支永久續存。對 K-pop 7 年合約意義：Spring Day 釋出時 BTS 出道 4 年，Big Hit 仍是中小型公司，這支證明「即使非 Big 4 公司也能做出永恆作品」 = 後續 BTS 成功 + Big Hit 翻身 HYBE 帝國的轉折。',
+        euna: 'EUNA 法律盲區 4 條清單：(1) Suno 商業權 — Suno V5 商用條款是否允許 EUNA 直接賣（不只 demo）？需查 Suno ToS 最新版；(2) ElevenLabs voice 授權 — EUNA 用 voice clone 是否需 voice donor 永久 release？單次 vs 永久授權差異；(3) AI 形象生成版權 — Higgsfield / Seedance / Veo 生成的 EUNA 形象，原始模型 training data 是否涉及未授權人類照片？台灣 / 美國 / 韓國法律差異；(4) 跨國肖像權 — EUNA 雖是 AI，但「角色長相」如不慎跟某真人女藝人撞臉，是否構成 likeness infringement？BTS Spring Day 對比意義：BTS 4 年才開始有合約議價能力，EUNA solo + AI 必須在 release 前先把這 4 條清空 — 否則一旦紅了被告，沒辦法事後補救。今天 deliverable：4 條盲區各列 1 個「下一步行動」（找律師 / 查 ToS / 列風險 case），不要等到 Day Three 才想。'
+      }
+    },
+    {
+      d: 23, date: '5/22 (五)', topic: 'Spotify / YouTube / TikTok 演算法',
+      mv: ['[NewJeans — Cookie (3:42)](https://www.youtube.com/watch?v=VOmIplFAGeg)（TikTok 爆紅 case）'],
+      vid: ['[YT 搜尋「K-pop TikTok algorithm 7 second hook strategy」](https://www.youtube.com/results?search_query=K-pop+TikTok+algorithm+7+second+hook+strategy)（10 min）'],
+      read: ['[Korea Herald — Min Hee-jin Effect 全文（D12 同篇，重看「TikTok 策略」段）](https://www.koreaherald.com/article/2946178)', '[NN/G — K-pop 私訊錯覺 UX](https://www.nngroup.com/articles/kpop-private-messaging/)'],
+      euna: '三平台演算法各自關鍵：Spotify saves（saves > skips ratio）/ YT 30s retention（前 30 秒 > 70%）/ TikTok 7s hook（前 7 秒不抓人 = scroll away）。Cookie = NewJeans 第一支 TikTok-first MV：副歌 7 秒 hook + 簡化編舞。EUNA 先選 1 平台 ROI 最大、自然外溢到別邊。',
+      check: '三平台演算法各自關鍵指標？EUNA 哪一個最該優化？Cookie 怎麼工程化 7s hook？',
+      director: {
+        lens: 'Cookie 鏡頭策略叫「TikTok-vertical-friendly framing」（TikTok 垂直友善構圖）— 雖然 MV 是橫向 16:9，但構圖刻意把所有重要元素放在「垂直裁切後仍可讀」的中央 60% 區域。技巧：(1) 主角 close-up 永遠置中，左右留白給 TikTok 9:16 裁切；(2) 副歌大跳 dance shot 用「centered tight medium shot」（中央緊中景）— 5 個成員從遠到近站位，TikTok 裁切後仍 4-5 個臉可見；(3) 7 秒 hook 段（副歌「Cookie cookie cookie」）所有視覺資訊極簡（白底 + 5 人 + 招牌動作），TikTok 觀眾 7 秒 scroll 期內必須記住。導演 Dongle Shin 的工程：MV-first 拍攝，但 TikTok-first 構圖。',
+        edit: '剪接密度 22 cuts/min（NewJeans 標準）— 但這支特別是「7s viral hook segment」設計：副歌前 7 秒只用 3-4 個 cut（vs 同密度其他段落用 5-6 個）= 觀眾在 7 秒內看到 3-4 個畫面，不過載又夠記憶。技巧主力：「dance challenge optimization cut」（dance challenge 優化剪接）— 副歌段所有招牌動作都在「fixed wide shot」連續可見，TikTok 用戶可以 1:1 抄。轉場全用 invisible cut + match cut（無 punch cut），保持 TikTok 友善流暢度。',
+        aesthetic: '美學是「kid-friendly suburban Y2K」 — 暖橘 + 米白 + 淡藍 + 草綠，比 Hype Boy 多一層「童趣感」。場景：泳池 / 後院 / 廚房 / 海邊 — 跟 Hype Boy 一致 placeless suburbia 但添「夏天 / 食物 / cookie」記憶點。服裝走 cute Y2K（短裙 + 小可愛 + 貝殼項鍊），跟 Attention 的 vintage 比更年輕。為什麼這支「kid-friendly」？因為 TikTok 用戶涵蓋 13-25 廣域，視覺要 13 歲也喜歡 + 25 歲不嫌幼稚 = bubblegum K-pop 公式。但 Cookie 也有爭議：歌詞「妳要不要嘗我的 cookie」被部分英語觀眾解讀為性暗示，引發 ADOR 公開回應。視覺意圖跟跨文化解讀的 gap = K-pop 全球化的隱藏地雷。',
+        concept: '「Cookie」歌詞「我有 cookie 妳要不要」+ MV「5 個女生在後院做 cookie / 玩 / 跳舞」 = 字面落地「我有好東西要分享」。但 TikTok 演算法策略才是這支真正概念：副歌 hook「Cookie cookie cookie」7 秒重複 + 簡化招牌動作 = 工程化 viral 公式。商業驗證：Cookie release 後 1 個月 TikTok #cookiechallenge 累計 50M+ 影片、Spotify 全球 viral chart top 5。對 K-pop 演算法戰略意義：Cookie 跟 ITZY DALLA（D01）一樣是出道後第二支單曲，但策略截然不同 — DALLA 為「韓國音源生態」（Melon / Gaon）優化，Cookie 為「全球 TikTok 演算法」優化。Min Hee-jin Effect 的另一面：除了視覺哲學，分發演算法工程化也是 NewJeans 商業勝的核心。',
+        euna: '⭐ EUNA 三平台演算法策略：(1) 先選 TikTok / IG Reels（Threads 也算）作為主戰場 — 7s hook 工程化跟 Andy 強項（短內容）相符；(2) Spotify 作為次要 — saves / playlist add 的 KPI 較難工程化但長尾穩定；(3) YT 暫時不主攻 — 30s retention 對 solo AI 高難度（單人不像群團有 5+ 個 hook 點）。Cookie 的 7s hook 公式 EUNA 直接抄：每首歌副歌前 7 秒做極簡視覺 + 重複歌詞 + 招牌 1 動作（cafe 杯互動 / 對機 invite stare / 鏡子 self-pat），測試這 7 秒能否獨立成 viral 段。今天 deliverable：寫下 EUNA SNAP 副歌的「7s TikTok hook spec」 — 第幾秒到第幾秒、什麼視覺、什麼歌詞、什麼動作。Cookie 跨文化爭議的教訓：歌詞英譯後語意要再驗證，不能只看中文 ok。'
+      }
+    },
+    {
+      d: 24, date: '5/23 (六)', topic: '失敗 / 解散 / 危機案例',
+      mv: ['[I.O.I — Downpour 소나기 (3:46) 最終舞台](https://www.youtube.com/watch?v=kbdW2LaKlnw)'],
+      vid: ['[YT 搜尋「K-pop scandals timeline Burning Sun history」](https://www.youtube.com/results?search_query=K-pop+scandals+timeline+Burning+Sun+history)（10 min）'],
+      read: ['[I.O.I Wikipedia — 1 年限定團結構](https://en.wikipedia.org/wiki/I.O.I)', '[Burning Sun scandal Wikipedia](https://en.wikipedia.org/wiki/Burning_Sun_scandal)'],
+      euna: 'I.O.I 出道 1 年解散 — 不是失敗是合約結構：Mnet《Produce 101》選秀生存節目組 11 人團、合約上限 1 年。10 年後 2026-05 I.O.I 以 LOOP 名義集體回歸（限定 reunion）證明 IP 不死。Burning Sun（2019）是 K-pop 最黑暗的集體醜聞。EUNA AI 避開 scandal，但仍有「創作人 vs 資本方」風險（Min Hee-jin 案，D25）。',
+      check: '3 典型公司危機（合約結構 / 個人 scandal / 集體醜聞）？EUNA 結構性避開的 1 條？仍會中的 1 條？',
+      director: {
+        lens: 'Downpour 鏡頭策略叫「farewell ensemble」（告別群像）— 11 個成員集體 wide shot 多 + 個人 close-up 平均分配，但每個 close-up 都有「淚光 / 微笑 / 回望」情緒。技巧：(1) 雨中拍攝（Downpour 字面意義 + 視覺隱喻 = 不可避免的離別）；(2) 緩慢 dolly + zoom out，從個人 close-up 拉到 11 人 wide shot — 「個人 → 集體 → 集體解散」視覺敘事；(3) 大量 mirror shot（鏡子拍攝），象徵「現在是 I.O.I、之後是各自的妳」。導演刻意降低 K-pop dance MV 規格，靠情緒撐畫面。',
+        edit: '剪接密度 16-18 cuts/min — 比 NewJeans 還慢，配合「告別 ballad」基調。技巧：「parallel solo cut」（平行個人剪接 — 11 個成員各自在不同空間做相關動作）+ 末段「全員集體 wide shot 1 分鐘 long take」當 climax。轉場全用 dissolve（溶接），柔和漸進 — 跟 K-pop 標準 punch cut 完全反向。整支沒有 dance break，因為這支不是 dance MV 是 farewell ballad — Mnet 為這 11 人做的最後紀念。',
+        aesthetic: '美學是「nostalgic farewell」 — 灰藍 + 雨 + 暖黃室內燈光 + 雪白制服。色調冷暖對比：外景冷灰雨、內景暖黃 = 「外面是離別，這個 frame 內是團聚」象徵。服裝統一白色（婚紗式 / 制服式），象徵純真 / 集體 identity。場景：戲院 / 教室 / 火車站 / 雨中街道 — 全是「離別敘事」場域。沒任何 K-pop 慣用的高奢 / 棚拍 set — 整支用「人間情感場域」撐。',
+        concept: '「Downpour 소나기」歌詞「下著陣雨我們各自走」+ MV 11 人在雨中告別 = 字面落地。這支的概念意義不在歌曲本身，在「Mnet 商業結構讓這 11 人 1 年後解散」這個事實的視覺紀念。對 K-pop 危機案例意義：I.O.I 不是個人失敗、不是 scandal、不是公司倒閉 — 是「合約結構性解散」。觀眾看 Downpour 不是悲傷一個團、是悲傷整個 K-pop 工業設計。後續 Wanna One（同一節目第 2 季 11 人團）也走 1 年限定路線，歷史重複。',
+        euna: 'I.O.I 案對 EUNA 是「結構性風險識別」而非「視覺對標」。3 條 K-pop 危機 EUNA 評估：(1) 合約結構性解散 — EUNA 沒有「7 年合約」結構，自由度高。但 Hyling Studio + Andy + EUNA 之間如有未明示分工（誰擁有什麼版權 / 誰決定 EUNA 退役）= 結構性風險，今天列出來；(2) 個人 scandal — EUNA AI 不會吸毒 / 酒駕 / 婚外情，這條結構性避免；(3) 集體醜聞 — EUNA solo 沒「集體」結構，避免；(4) 創作人 vs 資本方 — Min Hee-jin 案（D25 深入）對應「Andy / Hyling 內部如有資金注入或 IP 拆分需求」的潛在風險。今天 deliverable：寫 1 頁「EUNA risk register」 — 4 條風險各列觸發條件 + 預警指標 + 緩解方案。預先列了下次出事不會慌。'
+      }
+    },
+    {
+      d: 25, date: '5/24 (日)', topic: 'NewJeans vs HYBE 訴訟（lawsuit / business）',
+      mv: ['[NewJeans — Bubble Gum (3:14)](https://www.youtube.com/watch?v=ft70sAYrFyY)'],
+      vid: ['[YT 搜尋「NewJeans saga HYBE ADOR Min Hee-jin lawsuit timeline」](https://www.youtube.com/results?search_query=NewJeans+saga+HYBE+ADOR+Min+Hee-jin+lawsuit+timeline)（10 min）'],
+      read: ['[Min Hee-jin Wikipedia — 訴訟全時序](https://en.wikipedia.org/wiki/Min_Hee-jin)', '[Korea Herald — NewJeans returning as trio?](https://www.koreaherald.com/article/10727503)'],
+      euna: 'Bubble Gum（2024-05 Get Up EP 主打）視覺已可預示分裂。2024-04 Min Hee-jin 與 HYBE 內鬨 → 5 月記者會反抗 → 訴訟。截至 2026-04 ADOR 確認 Hanni / Haerin / Hyein 在 Copenhagen 籌備新作、Minji 狀態未明、Danielle 合約被 ADOR 終止涉訴，訴訟仍 ongoing。⭐ EUNA 啟示：creator vs business 一旦分手 creative 那邊很難贏 — Min Hee-jin 全勝紀錄最後仍輸。提早把 IP / 決策 / 退役機制列清楚。',
+      check: 'NewJeans 5 人最後選擇？4 人 NJZ 重組進度？對 EUNA / Hyling 結構啟示 3 條？',
+      director: {
+        lens: 'Bubble Gum 鏡頭策略叫「melancholic Y2K」 — 表面仍 NewJeans 標準暖光 / 自然光 / placeless suburbia，但細節改變透露分裂 mood。技巧：(1) close-up 多了「成員獨自看遠方」（vs Attention 的「成員彼此互動」）— 視覺等於「集體 fragmentation」；(2) 全片 5 人 wide group shot 比例下降到 30%（Hype Boy 是 60%+）— 5 人合一感降低；(3) 自然光偏冷一階（5500K → 6000K），暖度微降 — 觀眾感覺「不對勁」但說不出來。導演 Youngeum Lee（非 Dolphiners 系，由 Min Hee-jin 內部選任）刻意保留 NewJeans 招牌 layer 但讓「分裂預兆」滲透。',
+        edit: '剪接密度 22 cuts/min — NewJeans 標準。但這支用「longer pause cuts」（更長的停頓剪接）— 個人 close-up 平均長度比 Hype Boy 多 0.5-1 秒，觀眾在每個成員臉上停留更久 = 強迫情感投入。技巧：「foreshadowing match cut」（預示性匹配剪接）— 某些剪接點故意打破 Hype Boy 既定文法（如 Hanni 看著鏡頭 cut 到無人空鏡頭），製造「她不在了」的視覺潛意識訊號。後見之明：這些技巧執行時 Min Hee-jin 已知道 HYBE 即將下達調離令，部分視覺選擇可能是創作者自己的告別預埋。',
+        aesthetic: '美學是「Y2K nostalgic + 內部分裂預兆」 — 表面跟 Cookie / Super Shy 一致暖光自然，但加入「Bubble Gum 粉色」作為新 motif 主導。粉色 = 軟弱 / 易破 / 短暫快樂的視覺符號，不是 Hype Boy 的「堅韌友情」symbolism。場景：粉色房間 / 海邊 / 校園 / 夏天 — 仍 placeless suburbia 但加 1 層「夢境感」濾鏡。對比 D12 Attention 第一支 MV 的「真實少女家庭錄影帶」感，Bubble Gum 已偏「美好但易碎的回憶」 — 視覺先預示後來的訴訟分裂。',
+        concept: '「Bubble Gum」歌詞「妳是我的泡泡糖」+ MV「成員們在粉色夢境吹泡泡 / 笑」 = 表面字面落地。但 release 時序背景：Bubble Gum 2024-05-21 release、5-22 ADOR 內部會議揭發 Min Hee-jin 與 HYBE 衝突、4 月 22 日 HYBE 內部稽核 Min Hee-jin、4 月 25 日 Min Hee-jin 反控 HYBE 想搶 NewJeans 給其他 label — 整個訴訟風暴在 Bubble Gum release 同時爆發。對 K-pop 商業結構意義：creator-led 製作模式（Min Hee-jin × NewJeans）跟 traditional company-led 模式（HYBE / Big Hit）的根本衝突 — Min Hee-jin 證明「creator-led 自由度 = 商業爆發力」（NewJeans 出道 EP 311K 首週、後續 Get Up 等持續創紀錄），但 HYBE 仍能以「股東利益」為名收回控制權。法律 + 倫理 + 商業三層撞擊。',
+        euna: '⭐⭐ EUNA / Hyling Studio 結構性啟示 3 條（必寫 deliverable）：(1)「IP 所有權」必須白紙黑字 — EUNA 視覺 / 聲音 / 角色設定 / Threads 帳號的擁有人是誰？Andy 個人？Hyling 公司？兩者書面分配？Min Hee-jin 案中 NewJeans 商標歸 ADOR、ADOR 屬 HYBE = NewJeans 5 人沒任何權利；(2)「決策權邊界」 — 哪些決策 Andy 個人可決、哪些需 Hyling 同意、哪些需「未來投資人」同意？提早寫好決策表，避免出資後被綁；(3)「退役 / pivot 機制」 — 假設 Andy 不再做 EUNA（個人意願 / 健康 / 商業變動），EUNA 怎麼退役 / 移交 / 結束？預先寫好「終局劇本」。Min Hee-jin 全勝紀錄（aespa / NCT / EXO 視覺主導 + NewJeans 出道 + 訴訟全程未曾有事實錯誤）最後仍輸給 HYBE 控股結構 — EUNA + Hyling 不能假設「我做對 = 我贏」，結構先設好。今天 1 頁「Hyling × EUNA 結構備忘錄」是 deliverable。'
+      }
+    },
+    {
+      d: 26, date: '5/25 (一)', topic: '⭐ Virtual idol 產品架構：PLAVE / MAVE: / ETERNITY',
+      mv: ['[PLAVE — Pump Up The Volume! (3:21)](https://www.youtube.com/watch?v=EYG4ROejmyI)'],
+      vid: ['[YT 搜尋「PLAVE virtual idol product architecture vtuber rise MAVE decline」](https://www.youtube.com/results?search_query=PLAVE+virtual+idol+product+architecture+vtuber+rise+MAVE+decline)（10 min）'],
+      read: ['補：[Korea Herald — virtual idol industry analysis](https://www.koreaherald.com/article/3471230)（搜「virtual idol」）；自查 PLAVE / MAVE: / ETERNITY 對比'],
+      euna: '⭐ EUNA 直接競品分析日。PLAVE 起飛 = vtuber 系統（5 個 motion-capture 真人）+ 韓系製作 + 動畫風格 + Pump Up The Volume 等爆紅作。MAVE: 走死 = 超寫實 virtual human + scripted interaction + lore / 人格黏性不足（聲音由人類 performers 處理，非純 AI）。ETERNITY 沉沒 = 純 AI 無人格。PLAVE 4 件套 EUNA 該抄哪 2 點？避哪 2 點？',
+      check: 'PLAVE 產品架構 4 件套？EUNA 該抄哪 2 點？避哪 2 點？MAVE: 沉沒 3 點原因？',
+      director: {
+        lens: 'Pump Up The Volume! 鏡頭策略叫「animated K-pop hybrid」 — 視覺是 3D 動畫角色（vs 真人成員），但鏡頭運動 / framing / cut 完全跟真人 K-pop MV 一致。技巧：(1) 用 K-pop dance MV 標準鏡位（low-angle hero shot / formation wide / close-up rotation），讓觀眾「忘記他們是動畫」；(2) 鏡頭運動 dolly + crane + zoom 全用，動畫 character 的 face / hair / body 響應這些運動 = vtuber 系統 + motion capture 的視覺工程；(3) 5 個成員每人都有獨立 hero shot 平均分配 — 5 人團 K-pop 標準執行。導演（PLAVE 內部 + 跨製作組）的賭注：「動畫角色 + 真人 K-pop 拍法」生出新 genre。',
+        edit: '剪接密度 28 cuts/min — K-pop 男團標準（vs ENHYPEN 22 / SEVENTEEN 30）。技巧：「animation-friendly punch cut」 — 動畫 character 表情 / 動作的「最 expressive moment」壓 cut，比真人需要的 cut timing 略前半幀。轉場混用 K-pop 慣例（hard cut + match cut + freeze frame）+ 動畫專屬 wipe（畫面整層滑開），融合度高。整支感覺「跟真人 K-pop MV 一樣，只是成員是動畫」 — 這就是 PLAVE 商業勝利的核心：不要求觀眾接受新 genre，只要求接受新 character。',
+        aesthetic: '美學是「Y2K animated bubblegum」 — 高飽和粉藍黃 + 卡通色塊，跟真人 K-pop 慣用低飽和形成反差。動畫角色設計刻意「卡哇伊但有男子氣概」（眼大 / 髮型 boy-band / 服裝偶像服）。場景：動畫世界（city / studio / arcade），不模仿真實場景 — 因為觀眾已知是動畫，不需要假裝真實。對比 MAVE: 走「過抽象 + KWANGYA 路」（D09 紅線）失敗，PLAVE 的關鍵差異：保留具體可讀視覺符號（vtuber 角色長相清晰 + 場景具體 + 動作可學）= 不抽象。這是 virtual idol 商業勝利的視覺工程公式。',
+        concept: '「Pump Up The Volume!」歌詞「把音量轉大」+ MV「5 個動畫成員在動畫世界開派對」 = 字面落地。概念極輕、無深奧 lore — 反 MAVE: KWANGYA 路線。PLAVE 戰略意圖：先用「easy concept + good music + 動畫 character」累積 fandom，再慢慢加 lore（後續單曲開始有「PLAVE 樂團故事 / 個性差異 / cross-member dynamics」）。這跟 BTS 早期路線一致 — 先音樂 / 個性、後 lore。對 virtual idol 產業意義：PLAVE 證明「animation + K-pop 工業 spec」可以打入主流（Inkigayo / Music Bank 等音源節目演出），不必走 vtuber 小眾化路線。',
+        euna: '⭐⭐ EUNA 直接競品分析 deliverable（最重要）。PLAVE 4 件套：(1) vtuber 系統 + motion capture（5 個 actor 即時驅動 character）；(2) 真人聲（actor 自己唱 + ElevenLabs 級加工）；(3) 動畫 character 視覺（不模擬真人）；(4) K-pop 工業 spec 製作（編舞 / MV / fancam / 演唱會）。EUNA 抄 2：(A) K-pop 工業 spec — 已抄（Day Two MV / 4 視覺記憶點 / Codex 對抗審等）；(B) 動畫 / 偏抽象視覺策略 — EUNA 不必模擬真人（你不是 ETERNITY 純 AI 路），保留「AI render but stylized」中間值，比 ETERNITY 寫實 AI 安全。EUNA 不抄 2：(C) 多人 motion capture — solo 不適用，且成本高；(D) 純動畫 character — EUNA 已選擇近似真人視覺，不要切割。EUNA 結構性差 PLAVE 1 大優勢：PLAVE 5 人有 5 個 actor 撐 + 5 個 fan service 入口 = 容錯高、entry point 多。EUNA solo 1 人 = 容錯低、entry point 1 個 = 必須靠「人格深度」（Threads + TG 互動）補回，因為視覺單體先天弱。MAVE: 沉沒 3 點（修正版）：(1) 過抽象 + 無具體日常 metaphor；(2) lore / 人格黏性不足（觀眾沒「我認識的人」感）；(3) scripted interaction、缺真實互動（粉絲投資感低）。注意：MAVE: 並非「純 AI vocal」 — 公開資料指其聲音與表演由未公開人類 performers 處理，所以失敗主因不是技術裸奔，是「超寫實 virtual human + scripted 缺活」。EUNA 對應評估（待 KPI 驗證，不是已避）：(a) 陌生人 3 秒辨識；(b) 縮圖辨識；(c) 聲音辨識 — 三者都要靠未來實測，不能先假設「EUNA 已避」。'
+      }
+    },
+    {
+      d: 27, date: '5/26 (二)', topic: '5 代未來 + AI 偶像產業預測',
+      mv: ['[ILLIT — Magnetic (2:35)](https://www.youtube.com/watch?v=Vk5-c_v4gMU)'],
+      vid: ['[YT 搜尋「5th generation K-pop future ILLIT NewJeans monster rookie」](https://www.youtube.com/results?search_query=5th+generation+K-pop+future+ILLIT+NewJeans+monster+rookie)（10 min）'],
+      read: ['[Nylon — K-Pop Fifth Generation 是什麼](https://www.nylon.com/entertainment/k-pops-fifth-generation-is-here-what-does-that-mean)', '[Kobliothek — 5th Generation Rise](https://www.kobliothek.com/blog-posts/rise-of-the-5th-generation-shaping-a-new-era-in-k-pop)'],
+      euna: 'Magnetic（2024-03 BELIFT 出道作）= 5 代爆紅最強實證（Spotify 全球 viral 第一首 K-pop、Billboard Hot 100 進榜最快）。美學 = NewJeans + 一個 hook 公式。D04 5 代 6 軸今天回看：哪一軸加速？AI-virtual 軸是加速還是衰退？',
+      check: '5 代加速軸是？衰退軸是？AI-virtual 軸現狀？EUNA 站位？',
+      director: {
+        lens: 'Magnetic 鏡頭策略是「NewJeans formula 2.0」 — 跟 NewJeans Hype Boy 同個視覺 grammar 但加 1 階「kawaii」（卡哇伊）。技巧：(1) close-up 比例 50%（NewJeans 30% vs Magnetic 50%），更靠近 K-pop 慣例但仍低於 BLACKPINK；(2) 全片自然光 + 暖光（NewJeans 抄 + 標準）；(3) 5 個成員每人 hero shot 中加入「pose 微定格」（不到 freeze frame，但鏡頭停 0.5 秒讓表情 land）— 比 NewJeans 多一階「明顯 cuteness signal」。導演 DQM 工程：刻意保留 NewJeans 哲學 + 推 0.5 階 kawaii，差異化但不撕裂同 lane。',
+        edit: '剪接密度 22 cuts/min — 跟 NewJeans Super Shy / EASY 完全一致。技巧主力：「TikTok-7s-hook optimization」（D23 Cookie 邏輯延伸）— 副歌前 7 秒「Magnetic, magnetic」hook 段視覺極簡 + 招牌「磁力動作」（雙手交叉、手指比 V）— 1 個動作 1 秒可學。轉場 invisible cut + match cut 為主，跟 NewJeans 一致。整支 2:35 極短（K-pop 5 代趨勢：歌曲變短，2:30-2:50 為新標準），TikTok-first 工程化。',
+        aesthetic: '美學是「Y2K kawaii bubblegum」 — 比 NewJeans 多一階「明顯卡通甜」。色彩：粉 + 米白 + 淡藍 + 黃，比 NewJeans 飽和度提 5-10%（不到 BLACKPINK 級）。場景：校園 / 操場 / 教室 / 海邊，跟 NewJeans 同 placeless suburbia。服裝走 school uniform + Y2K 配件 + 馬卡龍色，比 NewJeans 多一階「明顯青少年 cosplay」感。這套美學的戰略意圖：BELIFT Lab 在 NewJeans 訴訟風暴中（同期 D25 NewJeans vs HYBE 衝突）需要備胎 — ILLIT 走「NewJeans 像但更 kawaii」 = 萬一 NewJeans 跑掉，ILLIT 接位。商業驗證：Magnetic 全球 viral 不只因好聽，是因為「NewJeans like 但比較甜 + 更 TikTok-friendly」剛好填中 14-22 女觀眾的 sweet spot。',
+        concept: '「Magnetic」歌詞「我吸引妳像磁鐵」+ MV「5 個女生在校園吸引彼此」 = 字面落地。概念極輕、無 lore — 跟 NewJeans 一致策略。但有趣：歌曲完全不提「男生」（hook「magnetic」沒指涉性別）+ MV 完全沒男角色 = 4.5 / 5 代「不為男性凝視做」哲學的另一執行。對 5 代 K-pop 戰略意義：Magnetic 證明「NewJeans 路線」可規模化複製 — 不只 ADOR 能做、BELIFT 能做、未來 ILLIT 後續團也能做 = 整個 5 代女團 default 走暖光 / 短歌 / TikTok-first。這也意味 EUNA 不能再用「我做 NewJeans 路」當差異化 — 那已是 5 代主流不是異類。EUNA 必須在「NewJeans 路」內找下一階差異化（例：solo + AI vlogger 互動 = 5 代多 1 個維度）。',
+        euna: '⭐ 5 代 6 軸 2026 年中現狀（D04 後續 update）：(1) Y2K nostalgia 加速軸（NewJeans / Magnetic / Hype Boy 全 land）；(2) easy listening 加速軸（短歌 + 簡化 melody 全代主流）；(3) monster rookie 加速軸（NewJeans 444K 首週 + ILLIT 首作 viral 全屬此類）；(4) TikTok-first 加速軸（Cookie / Magnetic / Hype Boy 全工程化）；(5) AI-virtual 衰退軸（aespa Supernova 後 Armageddon 成功是「淡化 KWANGYA」、MAVE: 完全沉、ETERNITY 沉、PLAVE 屬「動畫不是 AI」） — AI-virtual 真實狀況是「卡關」；(6) nostalgia 軸繼續穩定（Y2K 是其子集）。EUNA 站位：1+4 軸主軸（Y2K nostalgia + TikTok-first），2 軸支援（easy listening），避 5 軸（AI-virtual 衰退陣營）。Day Two 4 首歌（SNAP / DIVE / MIRAGE / MIRROR）戰略：(1)（SNAP）1+4 軸主打；(2)（DIVE）2 軸補；(3)（MIRAGE / MIRROR）保留 5 代下一階實驗。EUNA 結構性 advantage 不是「我是 AI」(這是 anti-pattern)，是「solo + 互動 AI vlogger，K-pop spec 工業化的 1 人版本」 — 這個定位 D27 寫進備忘錄。'
+      }
+    },
+    {
+      d: 28, date: '5/27 (三)', topic: 'EUNA 整合 self-audit 30 條',
+      mv: ['[NewJeans — How Sweet (3:39)](https://www.youtube.com/watch?v=Q3K0TOvTOno)'],
+      vid: ['（自我整合日，無新影片）'],
+      read: ['寫「30 條 EUNA 該抄 / 不該抄」清單 — Template：該抄 15 + 不該抄 15，每條 1 行 + 對標案例（D01-D27 任 1 集）。'],
+      euna: 'How Sweet（2024-05-24，NewJeans 訴訟前最後一首巔峰）= NewJeans 分裂前的視覺聲音雙頂。Self-audit 時這是「真實天花板」具體聲音。SNAP / DIVE / MIRAGE / MIRROR 各自抄誰、避開誰。',
+      check: '30 條都附對標案例了嗎？哪 5 條最關鍵？分裂前 vs 後 NewJeans 視覺差最大的 1 點？',
+      director: {
+        lens: 'How Sweet 鏡頭策略叫「peak NewJeans synthesis」 — Min Hee-jin 約 2 年（NewJeans 2022-2024）累積的視覺 vocabulary 全部在這支 land。技巧：(1) 4:3 + 16:9 自由切換（從 D04 Hype Boy Performance ver. 4:3 → D13 Super Shy 16:9 → How Sweet 自由切換 = 視覺 grammar 成熟）；(2) close-up + wide shot 黃金比例（35% close-up + 65% wide shot，NewJeans 4 年微調出來的最佳比例）；(3) 跨城市拍攝（首爾 + 美國 + 多場景），placeless 已成標誌不是實驗。導演 Heewon Shin（非 Dolphiners 系，ADOR 內部選任）的執行：保留 Min Hee-jin 美學 grammar 100%，同時加入「成熟期 confidence」（不再是 Attention 期的「青少年怯生生」）。這支是 NewJeans 訴訟期前 5 人合體完美 land 的代表作之一（後續仍有 Supernatural / Right Now，但 How Sweet 視覺 / 聲音密度公認頂峰），Bubble Gum（D25）開始預示分裂。',
+        edit: '剪接密度 22 cuts/min — NewJeans 4 年標準。但這支技巧最成熟：「multi-segment narrative」（多段敘事剪接）— MV 結構分 3 段（intro 暖光 / verse 街頭 / 副歌棚拍）每段視覺完全不同但統一 NewJeans 美學。轉場混用 invisible cut + whip pan + 偶爾 freeze frame（這是 NewJeans 罕見用 freeze frame 的作品 — 4 年內逐步開放此技巧使用）。整支感覺「比 Hype Boy 厚、比 Super Shy 飽滿」 — 4 年累積的成果。',
+        aesthetic: '美學是「全套 NewJeans 4 視覺記憶點 maximum execution」：(1) 暖光自然光 — 多場景多時段（早晨 / 午後 / 黃昏 / 夜晚）；(2) 親切低飽和 — 服裝米白 + 淺藍 + 牛仔 + 暖橘；(3) Placeless suburbia — 多城市但不指特定文化；(4) 簡化編舞 — 副歌主動作 2 個（手部 / 身體），TikTok 友善。色溫 5500K（NewJeans 4 年標準）。服裝走 athleisure-luxe（運動服 + Y2K 配件 + 高級面料），有商業預算但選擇日常感 — 跟 D15 ONE SPARK 同邏輯。',
+        concept: '「How Sweet」歌詞「我有多甜」+ MV「5 個女生在多城市自信展示甜度」 = 字面落地，但這支 concept 的層次比 Cookie / Hype Boy 厚。「Sweet」不是 cute / kawaii / playful（D27 Magnetic 走這條），是「mature confidence」（成熟自信）— 「我知道自己甜，不需要證明」基調。對 NewJeans 4 年路徑意義：Attention（D12「青少年敏感」）→ Hype Boy（「青少年朋友感」）→ Super Shy（「青年含蓄」）→ Cookie（「青年自信分享」）→ Bubble Gum（「青年告別預兆」）→ How Sweet（「青年成熟 confidence」）— 約 2 年內 5 人從 14-19 歲長到 16-21 歲，視覺 / 概念跟著年齡成熟。這是 K-pop 罕見的「不切換 lane 也能成長」案例 — 每階段加碼但不撕裂前期角色。',
+        euna: '⭐ Self-audit 30 條清單寫作 prompt（給自己用）：對 D01-D27 每一集 ask 1 個問題。「該抄 15 條」分類：(1) 鏡頭技巧抄 5 條（D01 對機鏡 / D08 friend POV / D13 mobile-first + single-city placeless / D14 low-effort intimacy / D18 intimacy mimicry）；(2) 美學抄 5 條（D04 暖光自然光 / D04 placeless suburbia / D14 不費力感 / D07 bubblegum 上限 / D26 PLAVE 動畫保留）；(3) 概念抄 5 條（D03 字面落地 / D04 object-of-affection 缺席 / D12 內容驅動 / D16 自嘲哲學 / D18 intimacy mimicry）。「不該抄 15 條」分類：(1) 美學紅線 5 條（D02 dystopian / D05 post-punk rage / D09 KWANGYA 抽象 / D11 紅黑金 / D08 Vegas 夜店）；(2) 結構紅線 5 條（D02 概念反轉 / D11 神話 hero journey / D09 lore engine / D24 1 年限定 / D25 純資本控股）；(3) 執行紅線 5 條（D11 Couture / D11 32 cuts/min / D20 power belting AI / D27 NewJeans-2 太相似 / D25 不寫 IP 結構）。最關鍵 5 條 = 哪 5 條決定 EUNA 下年存活：(1) v5.2 暖燦笑 lane 不偏；(2) D12 Min Hee-jin 內容驅動法執行；(3) D18 Bubble streak 工程化 TG；(4) D25 IP 結構備忘錄；(5) D27 不抄 NewJeans-2，做 EUNA-1 自己。'
+      }
+    },
+    {
+      d: 29, date: '5/28 (四)', topic: 'EUNA Positioning Memo v1（1 頁）',
+      mv: ['[ROSÉ & Bruno Mars — APT. (2:50)](https://www.youtube.com/watch?v=Nj-BfWGMAvQ)'],
+      vid: ['（memo 寫作日，無新影片）'],
+      read: ['寫 1 頁 memo — 5 段 template：(1) 體系定位 (2) 主對標 (3) 紅線 (4) 抄什麼 (5) 創新點。每段 50-80 字，A4 一頁。'],
+      euna: 'APT.（2024-10）= K-pop 跨界全球爆紅最當代案例 — Bruno Mars × ROSÉ × THEBLACKLABEL × Atlantic Records。solo + collab 全球化最小可行格式。Hyling Studio 對 EUNA 可參考。30 天精華壓成 1 頁。',
+      check: '5 段都寫了嗎？最弱的 1 段是哪段？APT. 對 EUNA 的最大啟示？',
+      director: {
+        lens: 'APT. 鏡頭策略叫「retro arcade fusion」 — 視覺融合 80s 韓國 apt（公寓）酒鬼遊戲文化 + 美式 retro arcade neon。技巧：(1) ROSÉ + Bruno Mars 雙主角 hero shot 平均分配（不像 K-pop solo 慣例的「全片 1 人」）— collab 結構視覺化；(2) close-up 比例 60%（K-pop solo 標準）+ wide shot 留給「兩人對位 dance break」；(3) 場景跨「韓國 apt 走廊 / 美式 arcade / 80s neon 街道」 = 雙文化 placeless（不是純韓 / 不是純美），給全球觀眾跨文化 entry point。導演（THEBLACKLABEL Teddy 監製團隊 + Bruno Mars 自有團隊跨組合作）的工程：兩個音樂帝國的視覺 grammar 各佔 50%，融合不分裂。',
+        edit: '剪接密度 24 cuts/min — 比 K-pop dance MV 慢、比美式 R&B MV 略快，落在「全球流行歌」中位數。技巧：「dual-protagonist match cut」（雙主角匹配剪接 — A 鏡頭 ROSÉ 動作 / cut / B 鏡頭 Bruno 對應動作）= 視覺等於「兩人在音樂上對話」。轉場用 wipe（80s arcade game style）+ hard cut + freeze frame（apt 韓國酒鬼遊戲規則「APT! APT!」配 freeze 同步）。整支感覺「玩遊戲」 — APT. 韓國酒鬼遊戲的視覺 metaphor 直接落地。',
+        aesthetic: '美學是「韓系 retro + 美式 80s arcade」融合。色彩：紅 + 黑 + 黃 + neon 粉藍，飽和度高（vs NewJeans 低飽和）但 retro 質感（顆粒 + 光暈 + 過曝）。場景：韓國公寓走廊 / 美式 arcade / 80s 餐廳 / 街道 neon — 跨兩文化視覺記憶。服裝走 80s retro（牛仔 + leather + chunky boots）+ 韓系修身剪裁，跨美韓時尚記憶。這套美學設計核心：兩個主角各代表一個文化，但 MV 整體不是「兩種風格拼貼」，是「融合到觀眾說不清楚這是韓系還是美系」 = 全球化最高境界。',
+        concept: '「APT.」歌詞副歌「APT APT APT」（韓國酒鬼遊戲規則）+ MV「ROSÉ + Bruno 在韓美兩文化空間玩遊戲」 = 字面落地韓國集體記憶（apt 遊戲所有韓國人都玩過）。但商業策略：歌曲簡單到 7 秒 hook（「APT APT APT」TikTok-first）+ 雙巨星 collab + 雙廠牌（YG → THEBLACKLABEL × Atlantic）= 全球發行公式。商業驗證：APT. 2024-10 release 後 Billboard Hot 100 高點 #3、Spotify Global Daily / Weekly 達成 #1（K-pop solo 第一個達 Spotify global 第一）。對 K-pop 全球化戰略意義：solo + collab 可以打贏「整團輸出」（NiziU 模式 D17）、可以打贏「全球選秀」（KATSEYE 模式 D06）— 是第三條全球化路。',
+        euna: '⭐ APT. 對 EUNA / Hyling Studio 全球化 4 條啟示：(1)「solo + collab」結構 EUNA 可採用 — 跟其他 K-pop 風格 IP / Vtuber / 真人音樂人 collab，1+1 > 2 的曝光；(2)「韓美兩文化融合」結構是 EUNA 後期目標、不是起手 — 先走 D17 NiziU 路深耕台灣 / 華語 MVP、累積 fandom 後再做 APT. 級跨文化 collab；(3)「7 秒 hook 工程化 + 雙文化 metaphor」 — APT 是韓國集體記憶，EUNA 對應的中華圈集體記憶是？（cafe 文化 / 夜市 / KTV / 飲料店 / Threads 滑動感？）— 找 1 個跨地理可讀的「中華圈遊戲 / 文化 metaphor」當 hook；(4) 雙廠牌結構 — 未來 EUNA 跨國發行可考慮 Hyling × 大廠（環球 / Sony / Universal Asia）配對。Day 29 Positioning Memo v1 5 段必須包含 APT. 的這 4 條啟示作為「創新點」段內容。30 天課程從 D01 YUNA 街頭 scout 起手 → D29 ROSÉ × Bruno 全球化 collab 收成 — 這條敘事弧本身就是 EUNA 想要走 8-10 年的縮影。'
+      }
+    },
+    {
+      d: 30, date: '5/29 (五)', topic: '⭐ Codex xhigh 對抗審 EUNA Positioning Memo',
+      mv: ['[ITZY — CAKE (3:01)](https://www.youtube.com/watch?v=0bIRwBpBcZQ)'],
+      vid: ['（Codex 審稿日，無新影片）'],
+      read: ['送 codex gpt-5.5 xhigh 中性 prompt 對抗審 D29 memo。記錄 Codex 翻案點。'],
+      euna: '⭐ 30 天收成日。聽 ITZY CAKE（2023-07 KILL MY DOUBT 主打，ITZY 出道約 4.5 年中段）當收尾 — D02 看 ITZY 6 年演化、D30 看 ITZY KILL MY DOUBT 期狀態，circle 收 ITZY。Codex 翻案點 = 真實盲區照修，修完 = EUNA Positioning v1.0。',
+      check: 'Codex 點掉哪 3 條？修了哪 3 條？最 surprising 的翻案是？v1.0 跟 D29 v1 差最大的 1 段？',
+      director: {
+        lens: 'CAKE 鏡頭策略叫「ITZY 出道 4.5 年 mid-career self-reflection」 — 跟 D01 DALLA DALLA（出道作 2019-02）、D02 UNTOUCHABLE（2024-01 出道 5 年後）對比，CAKE（2023-07 出道 4.5 年）剛好是 ITZY 視覺進化的中介點。技巧：(1) close-up 比例回到 60%（DALLA 80% → CAKE 60% → UNTOUCHABLE 40%），可看「ITZY 從新人 → 中堅 → 成熟」的鏡頭距離演化；(2) 場景偏「assertive lifestyle space」（gym / beach / boutique），跟 DALLA 的 Y2K party 場域不同、跟 UNTOUCHABLE 的 dystopian 也不同 — 中段「mature confident 但仍 fun」mood。導演（JYP 御用 Naive Production）的工程：穩定維持 ITZY 視覺 grammar 但每張作品微調 mood，5 年累積出視覺資本。',
+        edit: '剪接密度 28 cuts/min — DALLA（30+）和 UNTOUCHABLE（25-28）的中間值，反映 CAKE 期 ITZY 介於「dance MV 速度」和「mature mood piece」之間。技巧：punch cut + match cut + 偶爾 freeze frame，K-pop 標準工程。轉場 hard cut 為主。整支跟 D01 / D02 比剪接腔調穩定（同公司同團 5-6 年內保持一致），但細節微調反映 mood 變化。',
+        aesthetic: '美學是「ITZY mature playful」 — 紅 + 粉 + 黃 + 黑高飽和（vs UNTOUCHABLE dystopian 黑暗），保留 ITZY 標誌「彩色 fun」基因但提一階「成熟」（衣服剪裁更貼身 / 妝容更鋒利）。場景：城市健身房 / 海邊 / 商業街 — 「成功年輕女性」場域。服裝走 athleisure-luxe + 高奢服飾混搭，5 年內首次接近 BLACKPINK 級服裝預算（KILL MY DOUBT 期 ITZY 開始 luxury brand collab）。這套美學的中段定位：不要 BLACKPINK 高冷、不要 NewJeans 暖光、走「assertive but accessible」第三條。',
+        concept: '「CAKE」歌詞「我不是妳的 cake walk（簡單路）」+ MV「5 個女生展示自己各自的 cake / 力量 / 享受」 = 字面落地。概念：「我們仍是 ITZY 但已長大」 = 5 周年 self-reflection 該有的 mood。對比 D02 UNTOUCHABLE 的「致命氣場」、D01 DALLA 的「青春挑釁」，CAKE 是 ITZY 5 年內最「平衡」的 concept — 既不太 sexy 也不太 cute、既不太 cold 也不太 warm。是「ITZY mid-career stable equilibrium」 — Day 30 EUNA Positioning Memo v1.0 也應該是這種 stable equilibrium，不要太極端。',
+        euna: '⭐ Day 30 流程：(1) 把 D29 Positioning Memo v1 內容寫進 prompt.md；(2) `codex exec --skip-git-repo-check -m gpt-5.5 -c model_reasoning_effort=xhigh < prompt.md`；(3) 中性 prompt（不替既有 EUNA 決議背書，不寫「保 v5.2」這種 bias 詞）；(4) 收 Codex 翻案 → 認攻擊點修正 → 寫 v1.0 final。Codex 對抗審 anti-bias 6 條（從 feedback_codex_prompt_anti_bias.md）：禁權威錨定 / 加冕 / 偷換 / 保護圈 / 理論詞 / 表演式攻擊。CAKE MV 對 EUNA 啟示：5 年累積的 stable equilibrium 不是計畫出來的，是每張作品微調出來的 — EUNA 不要 Day 30 就追求「完美 v1.0」，是接受「v1.0 是當下最好版本，未來會繼續微調」。Codex 翻案點 = 比自我反省更嚴格的鏡子，照出 30 天觀察的盲點。修完 v1.0 後設下 6 個月後重審計畫（next: 2026-10-29 W4 後續）。Day 30 收尾哲學：「我學到的不是答案，是更好的問題」 — 這跟 30 天課表第一條原則「先學再做不准盲做」對應。'
+      }
+    }
+  ];
+
+  // localStorage 安全包裝（隱私模式 / blocked storage 不會炸 JS）
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function safeRemove(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  // 渲染
+  const grids = { 1: 'grid-w1', 2: 'grid-w2', 3: 'grid-w3', 4: 'grid-w4' };
+
+  function renderDays() {
+    days.forEach(day => {
+      const week = day.d <= 7 ? 1 : day.d <= 14 ? 2 : day.d <= 21 ? 3 : 4;
+      const card = document.createElement('div');
+      card.className = 'day-card';
+      card.dataset.day = day.d;
+      const isDone = safeGet('kpop-day-' + day.d) === 'done';
+      if (isDone) card.classList.add('done');
+
+      const mvList = day.mv.map(m => `<li>${linkify(m)}</li>`).join('');
+      const vidList = day.vid.map(v => `<li>${linkify(v)}</li>`).join('');
+      const readList = day.read.map(r => `<li>${linkify(r)}</li>`).join('');
+
+      const directorBlock = day.director ? `
+        <div class="day-director">
+          <div class="day-director-label">導演視角 — 為什麼這樣拍</div>
+          <dl>
+            <dt>鏡頭</dt><dd>${escapeHtml(day.director.lens)}</dd>
+            <dt>剪接</dt><dd>${escapeHtml(day.director.edit)}</dd>
+            <dt>美學</dt><dd>${escapeHtml(day.director.aesthetic)}</dd>
+            <dt>概念</dt><dd>${escapeHtml(day.director.concept)}</dd>
+          </dl>
+          <div class="euna-takeaway">${escapeHtml(day.director.euna)}</div>
+        </div>` : '';
+
+      card.innerHTML = `
+        <div class="day-head">
+          <div class="day-num">D${String(day.d).padStart(2, '0')}</div>
+          <div class="day-date">${escapeHtml(day.date)}</div>
+        </div>
+        <div class="day-topic">${escapeHtml(day.topic)}</div>
+
+        <div class="day-section">
+          <div class="day-section-label">MV / 5 MIN</div>
+          <ul>${mvList}</ul>
+        </div>
+
+        ${directorBlock}
+
+        <div class="day-section">
+          <div class="day-section-label">影片 / 15 MIN</div>
+          <ul>${vidList}</ul>
+        </div>
+
+        <div class="day-section">
+          <div class="day-section-label">文字 / 10 MIN</div>
+          <ul>${readList}</ul>
+        </div>
+
+        <div class="day-euna">
+          <div class="day-euna-label">★ EUNA 連結</div>
+          <p>${escapeHtml(day.euna)}</p>
+        </div>
+
+        <div class="day-check">${escapeHtml(day.check)}</div>
+
+        <button class="day-toggle">${isDone ? '↺ UNDO' : '✓ MARK DONE'}</button>
+      `;
+
+      card.querySelector('.day-toggle').addEventListener('click', () => {
+        const nowDone = !card.classList.contains('done');
+        if (nowDone) {
+          card.classList.add('done');
+          safeSet('kpop-day-' + day.d, 'done');
+          card.querySelector('.day-toggle').textContent = '↺ UNDO';
+        } else {
+          card.classList.remove('done');
+          safeRemove('kpop-day-' + day.d);
+          card.querySelector('.day-toggle').textContent = '✓ MARK DONE';
+        }
+        updateProgress();
+      });
+
+      document.getElementById(grids[week]).appendChild(card);
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  // 把 markdown link [text](url) 轉成 <a>，只允許 http(s)，其他 fallback 純文字（避免 XSS）
+  function linkify(s) {
+    const SAFE_URL = /^https?:\/\/[^\s<>"']+$/i;
+    const parts = [];
+    let last = 0;
+    const re = /\[([^\]]+)\]\(([^)]+)\)/g;
+    let m;
+    while ((m = re.exec(s)) !== null) {
+      if (m.index > last) parts.push(escapeHtml(s.slice(last, m.index)));
+      const url = m[2].trim();
+      const text = escapeHtml(m[1]);
+      if (SAFE_URL.test(url)) {
+        const safeUrl = url.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        parts.push(`<a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${text}</a>`);
+      } else {
+        parts.push(text);
+      }
+      last = m.index + m[0].length;
+    }
+    if (last < s.length) parts.push(escapeHtml(s.slice(last)));
+    return parts.join('');
+  }
+
+  function updateProgress() {
+    const done = days.filter(d => safeGet('kpop-day-' + d.d) === 'done').length;
+    document.getElementById('stat-done').textContent = done;
+    document.getElementById('progress-fill').style.width = (done / 30 * 100) + '%';
+    const pb = document.getElementById('progress-bar');
+    if (pb) pb.setAttribute('aria-valuenow', done);
+  }
+
+  // Theme switcher（值 whitelist + safe storage）
+  const VALID_THEMES = ['newjeans', 'y2k', 'cyber'];
+  const ALL_THEME_CLASSES = ['theme-newjeans', 'theme-y2k', 'theme-cyber',
+                             'theme-editorial', 'theme-soft']; // 後 2 為舊版相容
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const theme = btn.dataset.theme;
+      if (!VALID_THEMES.includes(theme)) return;
+      document.querySelectorAll('.theme-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      document.body.classList.remove(...ALL_THEME_CLASSES);
+      document.body.classList.add('theme-' + theme);
+      safeSet('kpop-theme', theme);
+    });
+  });
+
+  // Restore theme（whitelist 過濾 + 舊主題 fallback newjeans）
+  const stored = safeGet('kpop-theme');
+  const savedTheme = VALID_THEMES.includes(stored) ? stored : 'newjeans';
+  document.body.classList.remove(...ALL_THEME_CLASSES);
+  document.body.classList.add('theme-' + savedTheme);
+  document.querySelectorAll('.theme-btn').forEach(b => {
+    const isActive = b.dataset.theme === savedTheme;
+    b.classList.toggle('active', isActive);
+    b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  });
+
+  renderDays();
+  updateProgress();
+</script>
+
+</body>
+</html>
